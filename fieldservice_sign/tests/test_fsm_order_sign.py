@@ -19,7 +19,7 @@ class TestFieldserviceSign(FSMCommon):
         cls.company = cls.env.company
         cls.order = cls.env["fsm.order"].create({"location_id": cls.test_location.id})
         with file_open("sign_oca/tests/empty.pdf", "rb") as pdf_file:
-            pdf_data = base64.b64encode(pdf_file.read())
+            pdf_data = base64.b64encode(pdf_file.read()).decode()
         cls.sign_role = cls.env["sign.oca.role"].create(
             {
                 "name": "FSM Test Customer",
