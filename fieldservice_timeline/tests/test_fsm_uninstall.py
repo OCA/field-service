@@ -6,6 +6,8 @@ from odoo.addons.fieldservice_timeline import hooks
 
 
 class FSMUninstall(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
