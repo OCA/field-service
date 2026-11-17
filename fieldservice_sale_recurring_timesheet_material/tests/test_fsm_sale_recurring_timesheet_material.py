@@ -28,6 +28,18 @@ class TestFSMSaleRecurringTimesheetMaterial(TransactionCase):
                 "owner_id": cls.customer.id,
             }
         )
+        if "fsm_route_id" in cls.location._fields:
+            # fieldservice_sale_stock_route only confirms sale orders whose
+            # location has a route with a person and days
+            cls.location.fsm_route_id = cls.env["fsm.route"].create(
+                {
+                    "name": "FSM Route",
+                    "fsm_person_id": cls.env["fsm.person"]
+                    .create({"name": "Technician"})
+                    .id,
+                    "day_ids": [(6, 0, cls.env["fsm.route.day"].search([]).ids)],
+                }
+            )
         if not cls.env.user.employee_id:
             # timesheets are recorded by an employee
             cls.env["hr.employee"].create(
@@ -222,6 +234,58 @@ class TestFSMSaleRecurringTimesheetMaterial(TransactionCase):
         self.assertEqual(len(time_invoice_line), 1)
         self.assertEqual(time_invoice_line.fsm_order_ids, self.order)
         self.assertEqual(self.order.invoice_ids, invoice)
+
+    def test_invoice_skips_invoiced_order(self):
+        """An order already invoiced is not linked to the next invoices."""
+        self._add_timesheet(3.0)
+        self.order.action_create_sale_lines()
+        invoice = self.sale._create_invoices()
+        self._add_timesheet(1.0)
+        self.order.action_create_sale_lines()
+
+        next_invoice = self.sale._create_invoices()
+
+        self.assertFalse(next_invoice.invoice_line_ids.fsm_order_ids)
+        self.assertEqual(self.order.invoice_ids, invoice)
+
+    def test_invoice_skips_order_not_invoiceable(self):
+        """With invoiceable stages, an order in another stage is not linked to
+        the invoice.
+        """
+        self.env.ref("fieldservice.fsm_stage_completed").is_invoiceable = True
+        self._add_timesheet(3.0)
+        self.order.action_create_sale_lines()
+
+        invoice = self.sale._create_invoices()
+
+        self.assertFalse(invoice.invoice_line_ids.fsm_order_ids)
+
+    def test_invoice_of_another_sale_skips_order(self):
+        """A line of another sale order does not link the order to its
+        invoice.
+        """
+        other_sale = self.env["sale.order"].create(
+            {
+                "partner_id": self.customer.id,
+                "fsm_location_id": self.location.id,
+                "order_line": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": self.time_product.id,
+                            "product_uom_qty": 1,
+                            "fsm_order_id": self.order.id,
+                        },
+                    )
+                ],
+            }
+        )
+        other_sale.action_confirm()
+
+        invoice = other_sale._create_invoices()
+
+        self.assertFalse(invoice.invoice_line_ids.fsm_order_ids)
 
     def test_recurring_action_create_sale_lines(self):
         """The recurring order's button bills the work of all its orders."""
