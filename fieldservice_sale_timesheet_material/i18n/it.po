@@ -82,6 +82,11 @@ msgid "Product"
 msgstr "Prodotto"
 
 #. module: fieldservice_sale_timesheet_material
+#: model:ir.model.fields,field_description:fieldservice_sale_timesheet_material.field_fsm_order__project_id
+msgid "Project"
+msgstr "Progetto"
+
+#. module: fieldservice_sale_timesheet_material
 #: model_terms:ir.ui.view,arch_db:fieldservice_sale_timesheet_material.report_fsm_order_document_timesheet_material
 msgid "Quantity"
 msgstr "Quantità"
@@ -113,6 +118,20 @@ msgid "Stock Move"
 msgstr "Movimento di magazzino"
 
 #. module: fieldservice_sale_timesheet_material
+#. odoo-python
+#: code:addons/fieldservice_sale_timesheet_material/models/fsm_order.py:0
+msgid ""
+"The delivered quantity of %(product)s is computed by the sale order "
+"(%(method)s) and would replace the recorded hours. Use a Time Type product "
+"invoiced at a fixed price or on manually delivered quantities, without field "
+"service tracking."
+msgstr ""
+"La quantità consegnata di %(product)s è calcolata dall'ordine di vendita "
+"(%(method)s) e sostituirebbe le ore registrate. Usare un prodotto Tipo di "
+"tempo fatturato a prezzo fisso o su quantità consegnate manualmente, senza "
+"tracciamento assistenza sul campo."
+
+#. module: fieldservice_sale_timesheet_material
 #: model_terms:ir.ui.view,arch_db:fieldservice_sale_timesheet_material.report_fsm_order_document_timesheet_material
 msgid "Time Spent"
 msgstr "Tempo impiegato"
@@ -122,12 +141,6 @@ msgstr "Tempo impiegato"
 #: model_terms:ir.ui.view,arch_db:fieldservice_sale_timesheet_material.report_fsm_order_document_timesheet_material
 msgid "Time Type"
 msgstr "Tipo di tempo"
-
-#. module: fieldservice_sale_timesheet_material
-#: model:ir.model.fields,field_description:fieldservice_sale_timesheet_material.field_fsm_order__timesheet_ids
-#: model_terms:ir.ui.view,arch_db:fieldservice_sale_timesheet_material.fsm_order_form_sale_timesheet_material
-msgid "Timesheets"
-msgstr "Fogli ore"
 
 #. module: fieldservice_sale_timesheet_material
 #: model_terms:ir.ui.view,arch_db:fieldservice_sale_timesheet_material.report_fsm_order_document_timesheet_material
