@@ -26,7 +26,7 @@
     ],
     "assets": {
         "web.assets_frontend": [
-            "fieldservice_portal/static/src/js/fsm_order_portal.js",
+            "fieldservice_portal/static/src/js/fsm_order_portal.esm.js",
         ],
     },
     "installable": True,
