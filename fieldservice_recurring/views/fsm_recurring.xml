@@ -22,7 +22,7 @@
         <field name="name">fsm.recurring.form</field>
         <field name="model">fsm.recurring</field>
         <field name="arch" type="xml">
-            <form string="Recurring Order">
+            <form string="Recurring Service Order">
                 <header>
                     <button
                         id="action_start"
@@ -81,7 +81,7 @@
                             />
                         </group>
                     </group>
-                    <group string="Orders">
+                    <group string="Service Orders">
                         <field name="fsm_order_ids" nolabel="1">
                             <list create="false">
                                 <field name="name" />
@@ -108,7 +108,7 @@
         <field name="name">fsm.recurring.search</field>
         <field name="model">fsm.recurring</field>
         <field name="arch" type="xml">
-            <search string="Recurring Orders">
+            <search string="Recurring Service Orders">
                 <field name="name" string="FSM Recurring Order Name" />
                 <field name="person_id" />
                 <field name="location_id" />
@@ -144,7 +144,7 @@
                     />
                     <filter
                         name="fsm_order_template_id"
-                        string="Order Template"
+                        string="Service Order Template"
                         domain=""
                         context="{'group_by':'fsm_order_template_id'}"
                     />
@@ -189,7 +189,7 @@
     </record>
     <menuitem
         id="menu_fsm_recurring"
-        name="Recurring Orders"
+        name="Recurring Service Orders"
         action="action_fsm_recurring"
         parent="fieldservice.operations"
         sequence="35"

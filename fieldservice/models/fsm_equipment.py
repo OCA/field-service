@@ -48,7 +48,9 @@ class FSMEquipment(models.Model):
     parent_id = fields.Many2one("fsm.equipment", string="Parent")
     child_ids = fields.One2many("fsm.equipment", "parent_id", string="Children")
     color = fields.Integer("Color Index")
-    order_count = fields.Integer(compute="_compute_order_count", string="# Orders")
+    order_count = fields.Integer(
+        compute="_compute_order_count", string="# Service Orders"
+    )
     company_id = fields.Many2one(
         "res.company",
         string="Company",

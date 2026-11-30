@@ -77,7 +77,7 @@ do.
 
 Tags can be used to filter and report on field service orders
 
-1.  Go to *Field Service \> Configuration \> Orders \> Tags*
+1.  Go to *Field Service \> Configuration \> Service Orders \> Tags*
 2.  Create or select a tag
 3.  Set the tag name
 4.  Set a color index for the tag

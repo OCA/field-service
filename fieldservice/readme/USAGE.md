@@ -36,7 +36,7 @@ You can also convert an existing contact:
 Once you have established your data, you can begin processing field
 service orders.
 
-1.  Go to *Field Service \> Dashboard \> Orders*
+1.  Go to *Field Service \> Dashboard \> Service Orders*
 2.  Create or select an order
 3.  Enter relevant details for the order
 4.  Process order through each stage as defined by your business

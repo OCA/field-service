@@ -4,7 +4,7 @@
         <field name="name">fsm.order.form</field>
         <field name="model">fsm.order</field>
         <field name="arch" type="xml">
-            <form string="Order">
+            <form string="Service Order">
                 <header>
                     <field name="team_id" invisible="1" />
                     <button
@@ -235,7 +235,7 @@
         </field>
     </record>
     <record id="action_fsm_operation_order" model="ir.actions.act_window">
-        <field name="name">Orders</field>
+        <field name="name">Service Orders</field>
         <field name="res_model">fsm.order</field>
         <field name="view_mode">list,form,calendar</field>
         <field name="help" type="html">
@@ -330,9 +330,9 @@
         <field name="name">fsm.order.search</field>
         <field name="model">fsm.order</field>
         <field name="arch" type="xml">
-            <search string="Orders">
+            <search string="Service Orders">
                 <filter
-                    string="My Orders"
+                    string="My Service Orders"
                     domain="[('person_id.partner_id.user_ids', '=', uid)]"
                     name="my_orders"
                 />
@@ -368,7 +368,7 @@
                 />
                 <separator />
                 <filter
-                    string="Today Orders"
+                    string="Today Service Orders"
                     domain="[
                     ('scheduled_date_start', '&gt;=', (datetime.datetime.combine(datetime.date.today(), datetime.time(0,0,0)))),
                     ('scheduled_date_start', '&lt;', (datetime.datetime.combine(datetime.date.today(), datetime.time(23,59,59))))
@@ -376,7 +376,7 @@
                     name="order_today"
                 />
                 <filter
-                    string="Future Orders"
+                    string="Future Service Orders"
                     domain="[('scheduled_date_start', '&gt;=', (datetime.datetime.combine(datetime.date.today(), datetime.time(0,0,0))))]"
                     name="order_upcoming_all"
                 />
@@ -465,7 +465,7 @@
         </field>
     </record>
     <record id="action_fsm_dash_order" model="ir.actions.act_window">
-        <field name="name">Orders</field>
+        <field name="name">Service Orders</field>
         <field name="res_model">fsm.order</field>
         <field name="view_mode">kanban,list,form,calendar</field>
         <field name="search_view_id" ref="fsm_order_search_view" />
@@ -495,7 +495,7 @@
         </field>
     </record>
     <record id="action_fsm_report_order" model="ir.actions.act_window">
-        <field name="name">Orders</field>
+        <field name="name">Service Orders</field>
         <field name="res_model">fsm.order</field>
         <field name="view_mode">graph,pivot</field>
         <field name="help" type="html">
