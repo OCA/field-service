@@ -44,6 +44,12 @@ msgid "# of Owned Locations"
 msgstr ""
 
 #. module: fieldservice
+#. odoo-python
+#: code:addons/fieldservice/models/fsm_order.py:0
+msgid "%(date)s is a holiday: %(holidays)s"
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.actions.report,print_report_name:fieldservice.action_report_fsm_order
 msgid "'Service Order - %s' % (object.name)"
 msgstr ""
@@ -261,6 +267,12 @@ msgstr ""
 msgid ""
 "All the emails and documents sent to this contact will be translated in this"
 " language."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,field_description:fieldservice.field_res_company__fsm_order_allow_schedule_on_leave
+#: model:ir.model.fields,field_description:fieldservice.field_res_config_settings__fsm_order_allow_schedule_on_leave
+msgid "Allow FSM Orders to be scheduled during holidays"
 msgstr ""
 
 #. module: fieldservice
