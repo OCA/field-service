@@ -1,6 +1,6 @@
 To use this module, you need to:
 
-- In fieldservice app go to Menu \> Operations \> Recurring Orders
+- In fieldservice app go to Menu \> Operations \> Recurring Service Orders
 - Create a new Recurring Order model
 - Select a Recurring Template and modify as needed.
 - Set other fields for fsm location, etc

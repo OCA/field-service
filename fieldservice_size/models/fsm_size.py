@@ -9,7 +9,7 @@ class FSMSize(models.Model):
     _description = "Field Service Size"
 
     name = fields.Char(required=True)
-    type_id = fields.Many2one("fsm.order.type", string="Order Type")
+    type_id = fields.Many2one("fsm.order.type", string="Service Order Type")
     parent_id = fields.Many2one("fsm.size", string="Parent Size", index=True)
     uom_id = fields.Many2one("uom.uom", string="Unit of Measure")
     is_order_size = fields.Boolean(

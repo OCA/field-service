@@ -35,7 +35,7 @@
     />
     <menuitem
         id="menu_fsm_dash_order"
-        name="Orders"
+        name="Service Orders"
         action="action_fsm_dash_order"
         parent="dashboard"
         sequence="20"
@@ -51,7 +51,7 @@
     <!-- Operations Menu -->
     <menuitem
         id="menu_fsm_operation_order"
-        name="All Orders"
+        name="All Service Orders"
         action="action_fsm_operation_order"
         parent="operations"
         sequence="30"
@@ -104,7 +104,7 @@
     <!-- Reporting Menu -->
     <menuitem
         id="menu_fsm_report_order"
-        name="Orders"
+        name="Service Orders"
         action="action_fsm_report_order"
         parent="reporting"
         sequence="10"
@@ -140,7 +140,12 @@
         sequence="20"
     />
     <!-- Config / Orders -->
-    <menuitem id="menu_fsm_config_order" name="Orders" parent="config" sequence="30" />
+    <menuitem
+        id="menu_fsm_config_order"
+        name="Service Orders"
+        parent="config"
+        sequence="30"
+    />
     <menuitem
         id="menu_fsm_tag"
         name="Tags"
@@ -151,7 +156,7 @@
     />
     <menuitem
         id="menu_fsm_order_type"
-        name="Order Types"
+        name="Service Order Types"
         action="action_fsm_order_type"
         parent="menu_fsm_config_order"
         sequence="30"

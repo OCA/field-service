@@ -59,16 +59,18 @@ class FSMRecurringOrder(models.Model):
     )
     fsm_order_template_id = fields.Many2one(
         "fsm.template",
-        string="Order Template",
+        string="Service Order Template",
         help="This is the order template that will be recurring",
     )
     company_id = fields.Many2one(
         "res.company", "Company", default=lambda self: self.env.company, required=True
     )
     fsm_order_ids = fields.One2many(
-        "fsm.order", "fsm_recurring_id", string="Orders", copy=False
+        "fsm.order", "fsm_recurring_id", string="Service Orders", copy=False
     )
-    fsm_order_count = fields.Integer("Orders Count", compute="_compute_order_count")
+    fsm_order_count = fields.Integer(
+        "Service Orders Count", compute="_compute_order_count"
+    )
     team_id = fields.Many2one(
         "fsm.team",
         string="Team",
