@@ -100,7 +100,15 @@ class FSMOrder(models.Model):
 
             if vals.get("person_id") and vals.get("scheduled_date_start"):
                 vals = self._manage_fsm_route(vals)
-        return super().create(vals_list)
+        orders = super().create(vals_list)
+        # The technician may only be known once the order is created, e.g.
+        # computed from the route of the location when the order comes from a
+        # sale order or an import: the dayroute is managed then.
+        for order in orders.filtered(
+            lambda o: o.person_id and o.scheduled_date_start and not o.dayroute_id
+        ):
+            order.write(order._manage_fsm_route({}))
+        return orders
 
     def write(self, vals):
         if not self._dayroute_trigger_fields() & vals.keys():
