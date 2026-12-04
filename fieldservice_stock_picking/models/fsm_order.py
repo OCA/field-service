@@ -59,10 +59,8 @@ class FSMOrder(models.Model):
                 order.incoming_picking_type_id = order.warehouse_id.in_type_id
 
     def _fsm_get_procurement_group(self):
-        """Return (creating if needed) the procurement group that links the
-        stock transfers to this FSM order. The link relies on the
-        ``stock.picking.fsm_order_id`` related field provided by
-        ``fieldservice_stock`` (``group_id.fsm_order_id``)."""
+        """Return (creating if needed) the procurement group of the stock
+        transfers of this FSM order."""
         self.ensure_one()
         if not self.procurement_group_id:
             self.procurement_group_id = self.env["procurement.group"].create(
@@ -105,6 +103,7 @@ class FSMOrder(models.Model):
             "location_id": location_id.id,
             "location_dest_id": location_dest_id.id,
             "group_id": group.id,
+            "fsm_order_id": self.id,
             "company_id": self.company_id.id,
         }
 
