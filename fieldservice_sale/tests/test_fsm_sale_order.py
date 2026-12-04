@@ -285,6 +285,17 @@ class TestFSMSaleOrder(TestFSMSale):
             "FSM Sale: Invoice should be linked to FSM Order",
         )
 
+    def test_sale_order_template_team(self):
+        """The FSM order gets the team of its template, which prevails over
+        the one of the location, as on the FSM order form."""
+        FSMTeam = self.env["fsm.team"]
+        self.test_location.team_id = FSMTeam.create({"name": "Location Team"})
+        self.fsm_template_1.team_id = FSMTeam.create({"name": "Template Team"})
+        self.sale_order_1.action_confirm()
+        self.assertEqual(
+            self.sale_order_1.fsm_order_ids.team_id, self.fsm_template_1.team_id
+        )
+
     def test_sale_order_2(self):
         """Test the sales order 2 flow from sale to invoice.
         - One FSM order linked to the Sale Order Line should be created.
