@@ -67,6 +67,26 @@ class FSMOrderRouteCase(common.TransactionCase):
         self.assertEqual(order.dayroute_id.date, order.scheduled_date_start.date())
         self.assertEqual(order.dayroute_id.route_id, order.fsm_route_id)
 
+    def test_create_person_from_route(self):
+        """Orders created without technician, e.g. from a sale order or an
+        import, get the one of their location's route: they must join that
+        technician's dayroutes, within the route capacity."""
+        self.fsm_route_id.max_order = 1
+        orders = self.fsm_order_obj.create(
+            [
+                {
+                    "location_id": self.test_location.id,
+                    "scheduled_date_start": self.date,
+                }
+                for _i in range(2)
+            ]
+        )
+        self.assertEqual(orders.person_id, self.test_person)
+        self.assertEqual(len(orders.dayroute_id), 2)
+        self.assertEqual(orders.dayroute_id.person_id, self.test_person)
+        self.assertEqual(orders.dayroute_id.route_id, self.fsm_route_id)
+        self.assertEqual(set(orders.dayroute_id.mapped("date")), {self.date.date()})
+
     def test_write_unrelated_field_keeps_dayroute(self):
         """A write() that doesn't touch person/date/route must not
         re-trigger dayroute management (bug A). With the route already at
