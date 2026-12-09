@@ -57,7 +57,7 @@ class FSMRouteDayRoute(models.Model):
         string="Maximal Allowable Time (in hours)", default=10.0
     )
     order_ids = fields.One2many(
-        comodel_name="fsm.order", inverse_name="dayroute_id", string="Orders"
+        comodel_name="fsm.order", inverse_name="dayroute_id", string="Service Orders"
     )
     order_count = fields.Integer(
         compute="_compute_order_count", string="Number of Orders", store=True

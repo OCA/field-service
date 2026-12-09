@@ -1,6 +1,6 @@
 To use this module:
 
-- Go to Field Service \> Operations \> Orders
+- Go to Field Service \> Operations \> All Service Orders
 - Select or create a field service order and set the agreement
 - Go to Agreement \> Agreements
 - Open the previous agreement

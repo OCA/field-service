@@ -12,7 +12,7 @@ class FSMOrderSignWizard(models.TransientModel):
 
     order_id = fields.Many2one(
         comodel_name="fsm.order",
-        string="Order",
+        string="Service Order",
         required=True,
         ondelete="cascade",
     )
