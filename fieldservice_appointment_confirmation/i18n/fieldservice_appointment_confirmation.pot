@@ -23,7 +23,7 @@ msgid ""
 "                        and let us know whether it works for you.</p>\n"
 "                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
 "                    <tr>\n"
-"                        <td style=\"padding:6px 12px;font-weight:bold;\">Order</td>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Service Order</td>\n"
 "                        <td style=\"padding:6px 12px;\">\n"
 "                            <t t-out=\"object.name or ''\"/>\n"
 "                        </td>\n"
@@ -73,7 +73,7 @@ msgid ""
 "                        confirmed</strong>. Here are the new details:</p>\n"
 "                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
 "                    <tr>\n"
-"                        <td style=\"padding:6px 12px;font-weight:bold;\">Order</td>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Service Order</td>\n"
 "                        <td style=\"padding:6px 12px;\">\n"
 "                            <t t-out=\"object.name or ''\"/>\n"
 "                        </td>\n"
@@ -519,11 +519,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_appointment_confirmation
-#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
-msgid "Order"
-msgstr ""
-
-#. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
 msgid ""
@@ -708,6 +703,11 @@ msgstr ""
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__force_send
 msgid "Send mailing or notifications directly"
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Service Order"
 msgstr ""
 
 #. module: fieldservice_appointment_confirmation
