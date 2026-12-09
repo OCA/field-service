@@ -30,8 +30,8 @@ msgstr "Št. priložnosti"
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_equipment__order_count
-msgid "# Orders"
-msgstr "# nalogov"
+msgid "# Service Orders"
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__supplier_invoice_count
@@ -262,8 +262,8 @@ msgstr "Vse"
 
 #. module: fieldservice
 #: model:ir.ui.menu,name:fieldservice.menu_fsm_operation_order
-msgid "All Orders"
-msgstr "Vsi operativni nalogi"
+msgid "All Service Orders"
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__lang
@@ -1497,8 +1497,8 @@ msgstr "Polni naziv"
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_search_view
-msgid "Future Orders"
-msgstr "Prihodnji operativni nalogi"
+msgid "Future Service Orders"
+msgstr ""
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_form_view
@@ -2399,8 +2399,8 @@ msgstr "Rok mojih aktivnosti"
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_search_view
-msgid "My Orders"
-msgstr "Moji operativni nalogi"
+msgid "My Service Orders"
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_category__name
@@ -2567,14 +2567,6 @@ msgid "Opportunity Count"
 msgstr "Št. priložnosti"
 
 #. module: fieldservice
-#: model:ir.model.fields,field_description:fieldservice.field_fsm_order__display_name
-#: model:ir.model.fields,field_description:fieldservice.field_fsm_order_sign_wizard__order_id
-#: model:ir.model.fields.selection,name:fieldservice.selection__fsm_stage__stage_type__order
-#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_form
-msgid "Order"
-msgstr "Operativni nalog"
-
-#. module: fieldservice
 #: model:mail.message.subtype,name:fieldservice.mt_order_assigned
 msgid "Order Assigned"
 msgstr "Operativni nalog dodeljen"
@@ -2618,17 +2610,6 @@ msgstr "Operativni nalog začet"
 #: model_terms:ir.ui.view,arch_db:fieldservice.view_team_form
 msgid "Order Team"
 msgstr "Izvajalska ekipa operativnega naloga"
-
-#. module: fieldservice
-#: model:ir.actions.act_window,name:fieldservice.action_fsm_template
-msgid "Order Templates"
-msgstr "Predloge operativnih nalogov"
-
-#. module: fieldservice
-#: model:ir.actions.act_window,name:fieldservice.action_fsm_order_type
-#: model:ir.ui.menu,name:fieldservice.menu_fsm_order_type
-msgid "Order Types"
-msgstr "Tipi operativnih nalogov"
 
 #. module: fieldservice
 #: model:mail.message.subtype,description:fieldservice.mt_order_assigned
@@ -2677,39 +2658,9 @@ msgid "Order started"
 msgstr "Operativni nalog začet"
 
 #. module: fieldservice
-#: model:ir.actions.act_window,name:fieldservice.action_fsm_dash_order
-#: model:ir.actions.act_window,name:fieldservice.action_fsm_operation_order
-#: model:ir.actions.act_window,name:fieldservice.action_fsm_report_order
-#: model:ir.actions.act_window,name:fieldservice.fsm_order_action_from_dashboard
-#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_ids
-#: model:ir.ui.menu,name:fieldservice.menu_fsm_config_order
-#: model:ir.ui.menu,name:fieldservice.menu_fsm_dash_order
-#: model:ir.ui.menu,name:fieldservice.menu_fsm_report_order
-#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_equipment_form_view
-#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_search_view
-#: model_terms:ir.ui.view,arch_db:fieldservice.view_team_kanban
-msgid "Orders"
-msgstr "Operativni nalogi"
-
-#. module: fieldservice
-#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_count
-msgid "Orders Count"
-msgstr "Št. operativnih nalogov"
-
-#. module: fieldservice
 #: model_terms:ir.actions.act_window,help:fieldservice.action_fsm_report_order
 msgid "Orders Reports."
 msgstr "Poročila o operativnih nalogih."
-
-#. module: fieldservice
-#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_need_assign_count
-msgid "Orders to Assign"
-msgstr "Operativni nalogi za dodelitev"
-
-#. module: fieldservice
-#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_need_schedule_count
-msgid "Orders to Schedule"
-msgstr "Operativni nalogi za planiranje"
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_form_view
@@ -3263,15 +3214,56 @@ msgstr "Lokacije izvajanja"
 
 #. module: fieldservice
 #: model:ir.actions.report,name:fieldservice.action_report_fsm_order
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_order__display_name
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_order_sign_wizard__order_id
+#: model:ir.model.fields.selection,name:fieldservice.selection__fsm_stage__stage_type__order
+#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_form
 msgid "Service Order"
 msgstr "Operativni nalog"
 
 #. module: fieldservice
+#: model:ir.actions.act_window,name:fieldservice.action_fsm_template
+msgid "Service Order Templates"
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.actions.act_window,name:fieldservice.action_fsm_order_type
+#: model:ir.ui.menu,name:fieldservice.menu_fsm_order_type
+msgid "Service Order Types"
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.actions.act_window,name:fieldservice.action_fsm_dash_order
+#: model:ir.actions.act_window,name:fieldservice.action_fsm_operation_order
+#: model:ir.actions.act_window,name:fieldservice.action_fsm_report_order
+#: model:ir.actions.act_window,name:fieldservice.fsm_order_action_from_dashboard
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_ids
+#: model:ir.ui.menu,name:fieldservice.menu_fsm_config_order
+#: model:ir.ui.menu,name:fieldservice.menu_fsm_dash_order
+#: model:ir.ui.menu,name:fieldservice.menu_fsm_report_order
+#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_equipment_form_view
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_graph_view
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_pivot_view
+#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_search_view
 #: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:fieldservice.view_team_kanban
 msgid "Service Orders"
 msgstr "Operativni nalogi"
+
+#. module: fieldservice
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_count
+msgid "Service Orders Count"
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_need_assign_count
+msgid "Service Orders to Assign"
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_team__order_need_schedule_count
+msgid "Service Orders to Schedule"
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__is_closed
@@ -3713,8 +3705,8 @@ msgstr "Za planiranje"
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_search_view
-msgid "Today Orders"
-msgstr "Današnji operativni nalogi"
+msgid "Today Service Orders"
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__total_invoiced
@@ -4035,6 +4027,42 @@ msgstr "predloga"
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_person_form
 msgid "x"
 msgstr "x"
+
+#~ msgid "# Orders"
+#~ msgstr "# nalogov"
+
+#~ msgid "All Orders"
+#~ msgstr "Vsi operativni nalogi"
+
+#~ msgid "Future Orders"
+#~ msgstr "Prihodnji operativni nalogi"
+
+#~ msgid "My Orders"
+#~ msgstr "Moji operativni nalogi"
+
+#~ msgid "Order"
+#~ msgstr "Operativni nalog"
+
+#~ msgid "Order Templates"
+#~ msgstr "Predloge operativnih nalogov"
+
+#~ msgid "Order Types"
+#~ msgstr "Tipi operativnih nalogov"
+
+#~ msgid "Orders"
+#~ msgstr "Operativni nalogi"
+
+#~ msgid "Orders Count"
+#~ msgstr "Št. operativnih nalogov"
+
+#~ msgid "Orders to Assign"
+#~ msgstr "Operativni nalogi za dodelitev"
+
+#~ msgid "Orders to Schedule"
+#~ msgstr "Operativni nalogi za planiranje"
+
+#~ msgid "Today Orders"
+#~ msgstr "Današnji operativni nalogi"
 
 #~ msgid "You can archive the contact"
 #~ msgstr "Stik lahko arhivirate"
