@@ -4,7 +4,7 @@
     "name": "Field Service - Appointment Confirmation",
     "summary": "Request, confirm and reschedule field service appointments "
     "with the customer through a secure tokenized link.",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Field Service",
     "author": "Binhex, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/field-service",
