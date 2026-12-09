@@ -24,8 +24,8 @@ msgstr "'Dia do Mês deve ser entre 1 e 31"
 
 #. module: fieldservice_recurring
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.view_fsm_order_form
-msgid "<span class=\"o_stat_text\">Recurring Order</span>"
-msgstr "<span class=\"o_stat_text\">Ordem Recorrente</span>"
+msgid "<span class=\"o_stat_text\">Recurring Service Order</span>"
+msgstr ""
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__message_needaction
@@ -588,24 +588,6 @@ msgid "October"
 msgstr "Outubro"
 
 #. module: fieldservice_recurring
-#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__fsm_order_template_id
-#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring_template__fsm_order_template_id
-#: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_search_view
-msgid "Order Template"
-msgstr "Modelo de Ordem"
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__fsm_order_ids
-#: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_form_view
-msgid "Orders"
-msgstr "Ordens"
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__fsm_order_count
-msgid "Orders Count"
-msgstr "Contagem de Ordens"
-
-#. module: fieldservice_recurring
 #. odoo-python
 #: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
 msgid "Position must be between -366 and 366"
@@ -632,16 +614,16 @@ msgstr "Modelo Recorrente de Ordem de Serviço de Campo"
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_order__fsm_recurring_id
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_form_view
-msgid "Recurring Order"
-msgstr "Ordem Recorrente"
+msgid "Recurring Service Order"
+msgstr ""
 
 #. module: fieldservice_recurring
 #: model:ir.actions.act_window,name:fieldservice_recurring.action_recurring_list
 #: model:ir.ui.menu,name:fieldservice_recurring.menu_fsm_recurring
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_search_view
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.view_team_kanban_recurring
-msgid "Recurring Orders"
-msgstr "Ordens Recorrentes"
+msgid "Recurring Service Orders"
+msgstr ""
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__fsm_recurring_template_id
@@ -704,6 +686,24 @@ msgid "September"
 msgstr "Setembro"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__fsm_order_template_id
+#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring_template__fsm_order_template_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_search_view
+msgid "Service Order Template"
+msgstr ""
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__fsm_order_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_form_view
+msgid "Service Orders"
+msgstr ""
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__fsm_order_count
+msgid "Service Orders Count"
+msgstr ""
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__set_pos
 msgid ""
 "Specify an occurrence number, positive or negative,\n"
@@ -715,8 +715,8 @@ msgstr ""
 "Especifique um número de ocorrência, positivo ou negativo,\n"
 "             correspondente à enésima ocorrência da regra dentro\n"
 "             o período de frequência. Por exemplo, -1 se combinado com uma\n"
-"             Frequência 'mensal' e um dia da semana de (Seg, Ter, Qua, Qui,"
-"Sex),\n"
+"             Frequência 'mensal' e um dia da semana de (Seg, Ter, Qua, "
+"Qui,Sex),\n"
 "             resultará no último dia útil de cada mês."
 
 #. module: fieldservice_recurring
@@ -902,6 +902,24 @@ msgstr ""
 #: model:ir.model.fields.selection,name:fieldservice_recurring.selection__fsm_frequency__interval_type__yearly
 msgid "Yearly"
 msgstr "Anualmente"
+
+#~ msgid "<span class=\"o_stat_text\">Recurring Order</span>"
+#~ msgstr "<span class=\"o_stat_text\">Ordem Recorrente</span>"
+
+#~ msgid "Order Template"
+#~ msgstr "Modelo de Ordem"
+
+#~ msgid "Orders"
+#~ msgstr "Ordens"
+
+#~ msgid "Orders Count"
+#~ msgstr "Contagem de Ordens"
+
+#~ msgid "Recurring Order"
+#~ msgstr "Ordem Recorrente"
+
+#~ msgid "Recurring Orders"
+#~ msgstr "Ordens Recorrentes"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Última Modificação em"
