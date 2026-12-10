@@ -23,7 +23,7 @@ Process Orders
 Once you have established your data, you can begin processing field service
 orders.
 
-#. Go to *Field Service > Dashboard > Orders*
+#. Go to *Field Service > Dashboard > Service Orders*
 #. Create or select an order
 #. Enter relevant details for the order
 #. Process order through each stage as defined by your business requirements
