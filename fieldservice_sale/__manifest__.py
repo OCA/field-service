@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "Field Service - Sales",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "summary": "Sell field services.",
     "category": "Field Service",
     "author": "Gray Matter Logic, Odoo Community Association (OCA)",
