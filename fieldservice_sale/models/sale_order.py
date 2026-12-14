@@ -89,7 +89,7 @@ class SaleOrder(models.Model):
             hours += template.duration
             categories |= template.category_ids
         order_types = templates.mapped("type_id")
-        return {
+        vals = {
             "location_id": self.fsm_location_id.id,
             "location_directions": self.fsm_location_id.direction,
             "request_early": self.expected_date,
@@ -103,6 +103,11 @@ class SaleOrder(models.Model):
             "type": order_types.id if len(order_types) == 1 else False,
             "company_id": self.company_id.id,
         }
+        # As when the template is chosen on the order form, its team prevails
+        # over the one of the location
+        if template_id and templates.team_id:
+            vals["team_id"] = templates.team_id.id
+        return vals
 
     def _field_service_generate_sale_fsm_orders(self, new_fsm_sol):
         """
