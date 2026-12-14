@@ -31,19 +31,42 @@ class SaleOrderLine(models.Model):
     def _compute_qty_delivered_method(self):
         res = super()._compute_qty_delivered_method()
         for line in self:
-            if not line.is_expense and line.product_id.field_service_tracking == "line":
+            if line._is_fsm_delivered():
                 line.qty_delivered_method = "field_service"
         return res
+
+    def _is_fsm_delivered(self):
+        """The delivered quantity of the line is driven by its FSM order."""
+        self.ensure_one()
+        return not self.is_expense and self.product_id.field_service_tracking in (
+            "sale",
+            "line",
+        )
+
+    def _get_fsm_qty_delivered(self):
+        self.ensure_one()
+        stage_complete = self.env.ref("fieldservice.fsm_stage_completed")
+        if self.fsm_order_id.stage_id == stage_complete:
+            return self.product_uom_qty
+        return 0.0
 
     @api.depends("fsm_order_id.stage_id")
     def _compute_qty_delivered(self):
         res = super()._compute_qty_delivered()
-        stage_complete = self.env.ref("fieldservice.fsm_stage_completed")
-        fsm_lines = self.filtered(lambda L: L.qty_delivered_method == "field_service")
-        for line in fsm_lines:
-            if line.fsm_order_id.stage_id == stage_complete:
-                line.qty_delivered = line.product_uom_qty
+        # Set after super() so it also applies when another module set its own
+        # qty_delivered_method on the line (e.g. sale_timesheet for services
+        # invoiced on order, which loads after this module).
+        for line in self.filtered(lambda sol: sol._is_fsm_delivered()):
+            line.qty_delivered = line._get_fsm_qty_delivered()
         return res
+
+    def _prepare_qty_delivered(self):
+        delivered_qties = super()._prepare_qty_delivered()
+        for line in self.filtered(
+            lambda sol: sol.qty_delivered_method == "field_service"
+        ):
+            delivered_qties[line] = line._get_fsm_qty_delivered()
+        return delivered_qties
 
     @api.model_create_multi
     def create(self, vals_list):

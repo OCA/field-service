@@ -92,7 +92,7 @@ class SaleOrder(models.Model):
             note += template.instructions or ""
             hours += template.duration
             categories |= template.category_ids
-        return {
+        vals = {
             "location_id": self.fsm_location_id.id,
             "location_directions": self.fsm_location_id.direction,
             "request_early": self.expected_date,
@@ -105,6 +105,14 @@ class SaleOrder(models.Model):
             "template_id": template_id,
             "company_id": self.company_id.id,
         }
+        # Apply the template defaults also set by fsm.order onchange, as the
+        # onchange is not triggered when the order is created from the code.
+        template = self.env["fsm.template"].browse(template_id)
+        if template.type_id:
+            vals["type"] = template.type_id.id
+        if template.team_id:
+            vals["team_id"] = template.team_id.id
+        return vals
 
     def _field_service_generate_sale_fsm_orders(self, new_fsm_sol):
         """

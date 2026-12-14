@@ -262,8 +262,8 @@ class TestFSMSaleOrder(TestFSMSale):
         )
         fsm_order.action_complete()
 
-        # Invoice the order
-        invoice = self.sale_order_1._create_invoices()
+        # Completing the FSM order invoiced the sale order
+        invoice = self.sale_order_1.invoice_ids
         # 1 invoices created
         self.assertEqual(
             len(invoice.ids), 1, "FSM Sale: Sale Order 1 should create 1 invoice"
@@ -271,6 +271,14 @@ class TestFSMSaleOrder(TestFSMSale):
         self.assertTrue(
             fsm_order in invoice.fsm_order_ids,
             "FSM Sale: Invoice should be linked to FSM Order",
+        )
+        sol = self.sol_service_per_order_1
+        self.assertEqual(sol.qty_delivered, sol.product_uom_qty)
+        self.assertEqual(invoice.invoice_line_ids.sale_line_ids, sol)
+        self.assertEqual(self.sale_order_1.invoice_status, "invoiced")
+        self.assertFalse(
+            fsm_order.invoice_ids - invoice,
+            "FSM Sale: no standalone invoice should be created",
         )
 
     def test_sale_order_2(self):
@@ -313,8 +321,8 @@ class TestFSMSaleOrder(TestFSMSale):
             "FSM Sale: Sale Order Line qty delivered not equal to qty ordered",
         )
 
-        # Invoice the order
-        invoice = self.sale_order_2._create_invoices()
+        # Completing the FSM order invoiced the sale order
+        invoice = self.sale_order_2.invoice_ids
         # 1 invoice created
         self.assertEqual(
             len(invoice.ids), 1, "FSM Sale: Sale Order 2 should create 1 invoice"
@@ -381,8 +389,8 @@ class TestFSMSaleOrder(TestFSMSale):
             "FSM Sale: Sale Order Line qty delivered not equal to qty ordered",
         )
 
-        # Invoice the sale order
-        invoices = self.sale_order_3._create_invoices()
+        # Completing the FSM orders invoiced the sale order
+        invoices = self.sale_order_3.invoice_ids
         # 1 invoice created (one per sale order)
         self.assertEqual(
             len(invoices.ids), 1, "FSM Sale: Sale Order 3 should create 1 invoice"
@@ -475,8 +483,8 @@ class TestFSMSaleOrder(TestFSMSale):
         fsm_order_3.action_complete()
         # qty_delivered does not update for FSM orders linked only to the sale
 
-        # Invoice the sale order
-        invoices = self.sale_order_4._create_invoices()
+        # Completing the FSM orders invoiced the sale order
+        invoices = self.sale_order_4.invoice_ids
         # 1 invoice created (one per sale order)
         self.assertEqual(
             len(invoices.ids), 1, "FSM Sale: Sale Order 4 should create 1 invoice"
@@ -589,7 +597,7 @@ class TestFSMSaleOrder(TestFSMSale):
         )
 
     def test_sol_qty_delivered_method(self):
-        """FSM 'per line' products use the field_service delivery method."""
+        """FSM products use the field_service delivery method."""
         # field_service_tracking == "line" -> field_service method
         self.assertEqual(
             self.sol_service_per_line_1.qty_delivered_method,
@@ -597,11 +605,11 @@ class TestFSMSaleOrder(TestFSMSale):
             "FSM Sale: per-line FSM product should use the "
             "field_service qty delivered method",
         )
-        # field_service_tracking == "sale" -> not field_service
-        self.assertNotEqual(
+        # field_service_tracking == "sale" -> field_service method
+        self.assertEqual(
             self.sol_service_per_order_1.qty_delivered_method,
             "field_service",
-            "FSM Sale: per-order FSM product should not use the "
+            "FSM Sale: per-order FSM product should use the "
             "field_service qty delivered method",
         )
 
@@ -765,6 +773,35 @@ class TestFSMSaleOrder(TestFSMSale):
             "ordered quantity",
         )
 
+    def test_sol_qty_delivered_other_delivery_method(self):
+        """qty_delivered follows the FSM order even when another module sets
+        its own delivery method on the line (e.g. sale_timesheet on prepaid
+        services)."""
+        service_types = (
+            self.env["product.template"]._fields["service_type"].get_values(self.env)
+        )
+        if "timesheet" not in service_types:
+            self.skipTest("sale_timesheet is not installed")
+        self.fsm_per_order_1.service_type = "timesheet"
+        sol = self.sol_service_per_order_1
+        self.env.add_to_compute(sol._fields["qty_delivered_method"], sol)
+        self.assertEqual(sol.qty_delivered_method, "timesheet")
+        self.sale_order_1.action_confirm()
+        fsm_order = sol.fsm_order_id
+        self.assertEqual(sol.qty_delivered, 0.0)
+        if self._isp_account_installed():
+            fsm_order = self._fulfill_order(fsm_order)
+        fsm_order.write(
+            {
+                "date_end": fields.Datetime.today(),
+                "resolution": "Work completed",
+            }
+        )
+        fsm_order.action_complete()
+        self.assertEqual(sol.qty_delivered, sol.product_uom_qty)
+        self.assertEqual(self.sale_order_1.invoice_status, "invoiced")
+        self.assertIn(fsm_order, self.sale_order_1.invoice_ids.fsm_order_ids)
+
     def test_sol_invoiceable_fsm_order_domain_without_stage(self):
         """Domain has no stage clause when no stage is invoiceable.
 
@@ -824,7 +861,7 @@ class TestFSMSaleOrder(TestFSMSale):
             }
         )
         fsm_order.action_complete()
-        invoice = self.sale_order_2._create_invoices()
+        invoice = self.sale_order_2.invoice_ids
         self.assertIn(
             fsm_order,
             invoice.fsm_order_ids,
@@ -868,3 +905,23 @@ class TestFSMSaleOrder(TestFSMSale):
             "FSM Sale: invoice line vals should not reference FSM orders for a "
             "non-tracked product",
         )
+
+    def test_fsm_order_type_and_team_from_template(self):
+        """FSM orders created from a sale order get the type and the team of
+        their template, as when the template is set in the form."""
+        fsm_type = self.env["fsm.order.type"].create({"name": "Test Type"})
+        team = self.env["fsm.team"].create({"name": "Test Team"})
+        (
+            self.fsm_template_1
+            | self.fsm_template_2
+            | self.fsm_template_3
+            | self.fsm_template_4
+        ).write({"type_id": fsm_type.id, "team_id": team.id})
+        self.sale_order_1.action_confirm()
+        self.sale_order_2.action_confirm()
+        fsm_orders = (self.sale_order_1 | self.sale_order_2).fsm_order_ids
+        self.assertEqual(len(fsm_orders), 2)
+        for fsm_order in fsm_orders:
+            self.assertTrue(fsm_order.template_id)
+            self.assertEqual(fsm_order.type, fsm_type)
+            self.assertEqual(fsm_order.team_id, team)
