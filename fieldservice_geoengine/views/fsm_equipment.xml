@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="fieldservice.action_fsm_equipment" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,geoengine,form</field>
+    </record>
+    <record id="fieldservice.action_fsm_dash_equipment" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,geoengine,form</field>
+    </record>
+    <record id="ir_ui_view_fsm_equipment_map" model="ir.ui.view">
+        <field name="name">ir.ui.view.fsm.equipment.map</field>
+        <field name="model">fsm.equipment</field>
+        <field name="priority" eval="16" />
+        <field name="arch" type="xml">
+            <geoengine>
+                <field name="display_name" />
+                <field name="name" />
+                <field name="current_location_id" />
+                <field name="person_id" />
+                <field name="stage_name" />
+                <field name="shape" />
+                <field name="custom_color" />
+                <templates>
+                    <t t-name="info_box">
+                        <b>
+                            Name: <field name="name" widget="badge" />
+                        </b>
+                        <ul>
+                            <t t-if="record.current_location_id.value">
+                                <li>Location: <field name="current_location_id" />
+                                </li>
+                            </t>
+                            <t t-if="record.person_id.value">
+                                <li>Worker: <field name="person_id" />
+                                </li>
+                            </t>
+                            <t t-if="record.stage_name.value">
+                                <li>Stage: <field name="stage_name" />
+                                </li>
+                            </t>
+                        </ul>
+                    </t>
+                </templates>
+            </geoengine>
+        </field>
+    </record>
+    <record id="equipment_geoengine_vector_layer" model="geoengine.vector.layer">
+        <field
+            name="geo_field_id"
+            ref="fieldservice_geoengine.field_fsm_equipment__shape"
+        />
+        <field name="name">FSM Equipment</field>
+        <field name="classification">unique</field>
+        <field name="sequence" eval="6" />
+        <field name="view_id" ref="ir_ui_view_fsm_equipment_map" />
+        <field name="geo_repr">colored</field>
+        <field name="active_on_startup">True</field>
+        <field
+            name="attribute_field_id"
+            ref="fieldservice_geoengine.field_fsm_equipment__stage_name"
+        />
+        <field name="begin_color">#F59E0B</field>
+    </record>
+    <record id="equipment_geoengine_vector_layer_color" model="geoengine.vector.layer">
+        <field
+            name="geo_field_id"
+            ref="fieldservice_geoengine.field_fsm_equipment__shape"
+        />
+        <field name="name">FSM Equipment Stage</field>
+        <field name="classification">custom</field>
+        <field name="sequence" eval="6" />
+        <field name="view_id" ref="ir_ui_view_fsm_equipment_map" />
+        <field name="geo_repr">colored</field>
+        <field name="nb_class" eval="1" />
+        <field
+            name="attribute_field_id"
+            ref="fieldservice_geoengine.field_fsm_equipment__custom_color"
+        />
+        <field name="begin_color">#FFFFFF</field>
+    </record>
+    <record id="equipment_geoengine_raster_layer_osm" model="geoengine.raster.layer">
+        <field name="raster_type">osm</field>
+        <field name="name">Open Street Map</field>
+        <field name="view_id" ref="ir_ui_view_fsm_equipment_map" />
+        <field name="overlay" eval="0" />
+    </record>
+</odoo>

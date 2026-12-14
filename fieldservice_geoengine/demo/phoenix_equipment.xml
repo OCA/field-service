@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="phoenix_equipment_01" model="fsm.equipment">
+        <field name="name">Chase Field RTU-1</field>
+        <field name="location_id" ref="phoenix_location_01" />
+        <field name="current_location_id" ref="phoenix_location_01" />
+        <field name="person_id" ref="phoenix_worker_01" />
+        <field name="owned_by_id" ref="phoenix_customer_01" />
+        <field name="managed_by_id" ref="phoenix_customer_01" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-01. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_02" model="fsm.equipment">
+        <field name="name">Washington Street AHU-2</field>
+        <field name="location_id" ref="phoenix_location_02" />
+        <field name="current_location_id" ref="phoenix_location_02" />
+        <field name="person_id" ref="phoenix_worker_01" />
+        <field name="owned_by_id" ref="phoenix_customer_01" />
+        <field name="managed_by_id" ref="phoenix_customer_01" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-02. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_03" model="fsm.equipment">
+        <field name="name">Heard Museum Chiller</field>
+        <field name="location_id" ref="phoenix_location_03" />
+        <field name="current_location_id" ref="phoenix_location_03" />
+        <field name="person_id" ref="phoenix_worker_01" />
+        <field name="owned_by_id" ref="phoenix_customer_01" />
+        <field name="managed_by_id" ref="phoenix_customer_01" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-03. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_04" model="fsm.equipment">
+        <field name="name">Capitol Panel A</field>
+        <field name="location_id" ref="phoenix_location_04" />
+        <field name="current_location_id" ref="phoenix_location_04" />
+        <field name="person_id" ref="phoenix_worker_01" />
+        <field name="owned_by_id" ref="phoenix_customer_01" />
+        <field name="managed_by_id" ref="phoenix_customer_01" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-04. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_05" model="fsm.equipment">
+        <field name="name">Fashion Square RTU-3</field>
+        <field name="location_id" ref="phoenix_location_06" />
+        <field name="current_location_id" ref="phoenix_location_06" />
+        <field name="person_id" ref="phoenix_worker_04" />
+        <field name="owned_by_id" ref="phoenix_customer_02" />
+        <field name="managed_by_id" ref="phoenix_customer_02" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-05. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_06" model="fsm.equipment">
+        <field name="name">Old Town Split System</field>
+        <field name="location_id" ref="phoenix_location_07" />
+        <field name="current_location_id" ref="phoenix_location_07" />
+        <field name="person_id" ref="phoenix_worker_04" />
+        <field name="owned_by_id" ref="phoenix_customer_02" />
+        <field name="managed_by_id" ref="phoenix_customer_02" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-06. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_07" model="fsm.equipment">
+        <field name="name">Civic Center Boiler</field>
+        <field name="location_id" ref="phoenix_location_08" />
+        <field name="current_location_id" ref="phoenix_location_08" />
+        <field name="person_id" ref="phoenix_worker_04" />
+        <field name="owned_by_id" ref="phoenix_customer_02" />
+        <field name="managed_by_id" ref="phoenix_customer_02" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-07. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_08" model="fsm.equipment">
+        <field name="name">Indian Bend Pump</field>
+        <field name="location_id" ref="phoenix_location_09" />
+        <field name="current_location_id" ref="phoenix_location_09" />
+        <field name="person_id" ref="phoenix_worker_04" />
+        <field name="owned_by_id" ref="phoenix_customer_02" />
+        <field name="managed_by_id" ref="phoenix_customer_02" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-08. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_09" model="fsm.equipment">
+        <field name="name">Sun Devil AHU-1</field>
+        <field name="location_id" ref="phoenix_location_11" />
+        <field name="current_location_id" ref="phoenix_location_11" />
+        <field name="person_id" ref="phoenix_worker_07" />
+        <field name="owned_by_id" ref="phoenix_customer_03" />
+        <field name="managed_by_id" ref="phoenix_customer_03" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-09. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_10" model="fsm.equipment">
+        <field name="name">Rio Salado Condenser</field>
+        <field name="location_id" ref="phoenix_location_12" />
+        <field name="current_location_id" ref="phoenix_location_12" />
+        <field name="person_id" ref="phoenix_worker_07" />
+        <field name="owned_by_id" ref="phoenix_customer_03" />
+        <field name="managed_by_id" ref="phoenix_customer_03" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-10. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_11" model="fsm.equipment">
+        <field name="name">Town Lake Exhaust Fan</field>
+        <field name="location_id" ref="phoenix_location_13" />
+        <field name="current_location_id" ref="phoenix_location_13" />
+        <field name="person_id" ref="phoenix_worker_07" />
+        <field name="owned_by_id" ref="phoenix_customer_03" />
+        <field name="managed_by_id" ref="phoenix_customer_03" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-11. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_12" model="fsm.equipment">
+        <field name="name">University Drive Panel</field>
+        <field name="location_id" ref="phoenix_location_14" />
+        <field name="current_location_id" ref="phoenix_location_14" />
+        <field name="person_id" ref="phoenix_worker_07" />
+        <field name="owned_by_id" ref="phoenix_customer_03" />
+        <field name="managed_by_id" ref="phoenix_customer_03" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-12. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_13" model="fsm.equipment">
+        <field name="name">Glendale Avenue RTU-4</field>
+        <field name="location_id" ref="phoenix_location_16" />
+        <field name="current_location_id" ref="phoenix_location_16" />
+        <field name="person_id" ref="phoenix_worker_10" />
+        <field name="owned_by_id" ref="phoenix_customer_04" />
+        <field name="managed_by_id" ref="phoenix_customer_04" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-13. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_14" model="fsm.equipment">
+        <field name="name">Northern Avenue Chiller</field>
+        <field name="location_id" ref="phoenix_location_17" />
+        <field name="current_location_id" ref="phoenix_location_17" />
+        <field name="person_id" ref="phoenix_worker_10" />
+        <field name="owned_by_id" ref="phoenix_customer_04" />
+        <field name="managed_by_id" ref="phoenix_customer_04" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-14. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_15" model="fsm.equipment">
+        <field name="name">55th Avenue Panel</field>
+        <field name="location_id" ref="phoenix_location_18" />
+        <field name="current_location_id" ref="phoenix_location_18" />
+        <field name="person_id" ref="phoenix_worker_10" />
+        <field name="owned_by_id" ref="phoenix_customer_04" />
+        <field name="managed_by_id" ref="phoenix_customer_04" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-15. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_16" model="fsm.equipment">
+        <field name="name">Thunderbird Pump</field>
+        <field name="location_id" ref="phoenix_location_19" />
+        <field name="current_location_id" ref="phoenix_location_19" />
+        <field name="person_id" ref="phoenix_worker_10" />
+        <field name="owned_by_id" ref="phoenix_customer_04" />
+        <field name="managed_by_id" ref="phoenix_customer_04" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-16. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_17" model="fsm.equipment">
+        <field name="name">Mesa Main AHU-3</field>
+        <field name="location_id" ref="phoenix_location_21" />
+        <field name="current_location_id" ref="phoenix_location_21" />
+        <field name="person_id" ref="phoenix_worker_13" />
+        <field name="owned_by_id" ref="phoenix_customer_05" />
+        <field name="managed_by_id" ref="phoenix_customer_05" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-17. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_18" model="fsm.equipment">
+        <field name="name">Center Street Boiler</field>
+        <field name="location_id" ref="phoenix_location_22" />
+        <field name="current_location_id" ref="phoenix_location_22" />
+        <field name="person_id" ref="phoenix_worker_13" />
+        <field name="owned_by_id" ref="phoenix_customer_05" />
+        <field name="managed_by_id" ref="phoenix_customer_05" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-18. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_19" model="fsm.equipment">
+        <field name="name">University Mesa RTU-5</field>
+        <field name="location_id" ref="phoenix_location_23" />
+        <field name="current_location_id" ref="phoenix_location_23" />
+        <field name="person_id" ref="phoenix_worker_13" />
+        <field name="owned_by_id" ref="phoenix_customer_05" />
+        <field name="managed_by_id" ref="phoenix_customer_05" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-19. Check in at the front desk.</p>
+        </field>
+    </record>
+    <record id="phoenix_equipment_20" model="fsm.equipment">
+        <field name="name">Greenfield Panel</field>
+        <field name="location_id" ref="phoenix_location_24" />
+        <field name="current_location_id" ref="phoenix_location_24" />
+        <field name="person_id" ref="phoenix_worker_13" />
+        <field name="owned_by_id" ref="phoenix_customer_05" />
+        <field name="managed_by_id" ref="phoenix_customer_05" />
+        <field name="stage_id" ref="fieldservice.fsm_stage_equipment_new" />
+        <field name="notes" type="html">
+            <p>Asset PHX-EQ-20. Check in at the front desk.</p>
+        </field>
+    </record>
+</odoo>

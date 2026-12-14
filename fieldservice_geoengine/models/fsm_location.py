@@ -65,10 +65,6 @@ class FSMLocation(models.Model):
                 location.with_context(skip_route_area_sync=True).write(
                     {"fsm_route_id": chosen.id}
                 )
-            elif location.fsm_route_id.area_shape:
-                location.with_context(skip_route_area_sync=True).write(
-                    {"fsm_route_id": False}
-                )
 
     @api.depends("partner_latitude", "partner_longitude")
     def _compute_shape(self):

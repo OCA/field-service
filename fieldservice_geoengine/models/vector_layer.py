@@ -30,9 +30,10 @@ class GeoVectorLayer(models.Model):
             if (
                 rec.attribute_field_id
                 and rec.attribute_field_id.ttype not in NUMBER_ATT
-                and rec.model_id.name not in ["fsm.order", "fsm.location", "fsm.person"]
+                and rec.model_id.name
+                not in ["fsm.order", "fsm.location", "fsm.person", "fsm.equipment"]
                 and rec.geo_field_id.model
-                not in ["fsm.order", "fsm.location", "fsm.person"]
+                not in ["fsm.order", "fsm.location", "fsm.person", "fsm.equipment"]
             ):
                 if (
                     rec.geo_repr == "colored"
