@@ -253,7 +253,7 @@ class TestFSMSaleOrder(TestFSMSale):
             }
         )
         fsm_order.action_complete()
-        invoice = self.sale_order_1._create_invoices()
+        invoice = self.sale_order_1.invoice_ids
         self.assertEqual(
             len(invoice.ids), 1, "FSM Sale: Sale Order 1 should create 1 invoice"
         )
@@ -297,7 +297,7 @@ class TestFSMSaleOrder(TestFSMSale):
             "FSM Sale: Sale Order Line qty delivered not equal to qty ordered",
         )
 
-        invoice = self.sale_order_2._create_invoices()
+        invoice = self.sale_order_2.invoice_ids
         self.assertEqual(
             len(invoice.ids), 1, "FSM Sale: Sale Order 2 should create 1 invoice"
         )
@@ -360,7 +360,7 @@ class TestFSMSaleOrder(TestFSMSale):
             "FSM Sale: Sale Order Line qty delivered not equal to qty ordered",
         )
 
-        invoices = self.sale_order_3._create_invoices()
+        invoices = self.sale_order_3.invoice_ids
         self.assertEqual(
             len(invoices.ids), 1, "FSM Sale: Sale Order 3 should create 1 invoices"
         )
@@ -446,7 +446,7 @@ class TestFSMSaleOrder(TestFSMSale):
             }
         )
         fsm_order_3.action_complete()
-        invoices = self.sale_order_4._create_invoices()
+        invoices = self.sale_order_4.invoice_ids
         self.assertEqual(
             len(invoices.ids), 1, "FSM Sale: Sale Order 4 should create 1 invoice"
         )
