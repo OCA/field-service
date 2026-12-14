@@ -4,5 +4,6 @@ from . import (
     account_move,
     account_move_line,
     fsm_order,
+    fsm_order_bill_line,
     fsm_stage,
 )
