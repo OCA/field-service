@@ -200,6 +200,9 @@ class FSMOrder(models.Model):
 
     # Planning
     person_id = fields.Many2one("fsm.person", string="Assigned To", index=True)
+    person_worker_type = fields.Selection(
+        related="person_id.worker_type", string="Worker Type"
+    )
     person_phone = fields.Char(related="person_id.phone", string="Worker Phone")
     scheduled_date_start = fields.Datetime(string="Scheduled Start (ETA)")
     scheduled_duration = fields.Float(help="Scheduled duration of the work in hours")

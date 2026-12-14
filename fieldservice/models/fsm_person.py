@@ -36,6 +36,12 @@ class FSMPerson(models.Model):
         related="partner_id.active", readonly=True, string="Partner is Active"
     )
     team_id = fields.Many2one("fsm.team", string="Team")
+    worker_type = fields.Selection(
+        [("employee", "Employee"), ("external", "External")],
+        default="employee",
+        required=True,
+        help="Employees log timesheets. External workers enter vendor bill lines.",
+    )
 
     def action_unarchive(self):
         self.with_context(active_test=False).partner_id.action_unarchive()
