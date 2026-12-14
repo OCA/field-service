@@ -4,13 +4,15 @@
 {
     "name": "Field Service - Sign",
     "summary": "Customer signature capture and document signing on FSM orders",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Field Service",
     "author": "Gray Matter Logic, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/field-service",
     "license": "AGPL-3",
     "depends": ["fieldservice", "sign_oca"],
     "data": [
+        "security/ir.model.access.csv",
+        "security/ir_rule.xml",
         "views/res_config_settings_views.xml",
         "views/fsm_order_views.xml",
         "views/sign_oca_request_views.xml",
