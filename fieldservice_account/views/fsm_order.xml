@@ -19,6 +19,24 @@
                     />
                 </button>
             </div>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    string="Vendor Bill"
+                    name="vendor_bill"
+                    invisible="person_worker_type != 'external'"
+                    groups="account.group_account_invoice"
+                >
+                    <field name="bill_line_ids">
+                        <list editable="bottom">
+                            <field name="product_id" />
+                            <field name="name" />
+                            <field name="quantity" />
+                            <field name="price_unit" />
+                            <field name="price_subtotal" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
         </field>
     </record>
 </odoo>

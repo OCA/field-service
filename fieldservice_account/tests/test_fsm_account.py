@@ -156,6 +156,37 @@ class FSMAccountCase(TransactionCase):
         action_view_inv = self.test_order.action_view_invoices()
         self.assertTrue(action_view_inv.get("domain"))
 
+    def test_complete_external_worker_creates_vendor_bill(self):
+        person = self.env["fsm.person"].create(
+            {"name": "External Worker", "worker_type": "external"}
+        )
+        product = self.env["product.product"].create(
+            {
+                "name": "Subcontracted Repair",
+                "type": "service",
+                "standard_price": 40.0,
+            }
+        )
+        order = self.env["fsm.order"].create(
+            {
+                "location_id": self.test_location.id,
+                "person_id": person.id,
+            }
+        )
+        self.env["fsm.order.bill.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": product.id,
+                "name": "Repair",
+                "quantity": 1.0,
+                "price_unit": 40.0,
+            }
+        )
+        order.action_complete()
+        bills = order.invoice_ids.filtered(lambda move: move.move_type == "in_invoice")
+        self.assertEqual(len(bills), 1)
+        self.assertEqual(bills.partner_id, person.partner_id)
+
     def test_invoice_form_without_field_service_access(self):
         """A billing user without Field Service access opens an invoice"""
         self.test_order.invoice_lines = [(6, 0, self.test_invoice.line_ids.ids)]
