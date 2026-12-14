@@ -150,7 +150,7 @@
     <record id="action_fsm_equipment" model="ir.actions.act_window">
         <field name="name">Field Service Equipment</field>
         <field name="res_model">fsm.equipment</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="fsm_equipment_search_view" />
         <field name="context">{'default_location_id':
             context.get('location_id', False)}
