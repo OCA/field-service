@@ -45,71 +45,98 @@
                         </group>
                     </group>
                     <group>
-                        <div>
-                            <group>
-                                <field name="use_byweekday" />
-                            </group>
-                            <div
+                        <group>
+                            <field name="use_byweekday" />
+                            <field
+                                name="mo"
                                 attrs="{'invisible': [('use_byweekday', '=', False)]}"
-                                name="weekdays"
-                            >
-                                <group>
-                                    <field name="mo" />
-                                    <field name="tu" />
-                                    <field name="we" />
-                                    <field name="th" />
-                                    <field name="fr" />
-                                    <field name="sa" />
-                                    <field name="su" />
-                                </group>
-                            </div>
-                            <group>
-                                <field name="use_bymonthday" />
-                            </group>
-                            <div
+                            />
+                            <field
+                                name="tu"
+                                attrs="{'invisible': [('use_byweekday', '=', False)]}"
+                            />
+                            <field
+                                name="we"
+                                attrs="{'invisible': [('use_byweekday', '=', False)]}"
+                            />
+                            <field
+                                name="th"
+                                attrs="{'invisible': [('use_byweekday', '=', False)]}"
+                            />
+                            <field
+                                name="fr"
+                                attrs="{'invisible': [('use_byweekday', '=', False)]}"
+                            />
+                            <field
+                                name="sa"
+                                attrs="{'invisible': [('use_byweekday', '=', False)]}"
+                            />
+                            <field
+                                name="su"
+                                attrs="{'invisible': [('use_byweekday', '=', False)]}"
+                            />
+                            <field name="use_bymonthday" />
+                            <field
+                                name="month_day"
                                 attrs="{'invisible': [('use_bymonthday', '=', False)]}"
-                                name="monthday"
-                            >
-                                <group>
-                                    <field name="month_day" />
-                                </group>
-                            </div>
-                            <group>
-                                <field name="use_setpos" />
-                            </group>
-                            <div
+                            />
+                            <field name="use_setpos" />
+                            <field
+                                name="set_pos"
                                 attrs="{'invisible': [('use_setpos', '=', False)]}"
-                                name="setpos"
-                            >
-                                <group>
-                                    <field name="set_pos" />
-                                </group>
-                            </div>
-                        </div>
-                        <div>
-                            <group>
-                                <field name="use_bymonth" />
-                            </group>
-                            <div
+                            />
+                        </group>
+                        <group>
+                            <field name="use_bymonth" />
+                            <field
+                                name="jan"
                                 attrs="{'invisible': [('use_bymonth', '=', False)]}"
-                                name="months"
-                            >
-                                <group>
-                                    <field name="jan" />
-                                    <field name="feb" />
-                                    <field name="mar" />
-                                    <field name="apr" />
-                                    <field name="may" />
-                                    <field name="jun" />
-                                    <field name="jul" />
-                                    <field name="aug" />
-                                    <field name="sep" />
-                                    <field name="oct" />
-                                    <field name="nov" />
-                                    <field name="dec" />
-                                </group>
-                            </div>
-                        </div>
+                            />
+                            <field
+                                name="feb"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="mar"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="apr"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="may"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="jun"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="jul"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="aug"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="sep"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="oct"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="nov"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                            <field
+                                name="dec"
+                                attrs="{'invisible': [('use_bymonth', '=', False)]}"
+                            />
+                        </group>
                     </group>
                 </sheet>
             </form>
