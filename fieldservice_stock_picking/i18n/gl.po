@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,help:fieldservice_stock_picking.field_fsm_order_stock_line__state
+#, fuzzy
 msgid ""
 "* New: When the stock move is created and not yet confirmed.\n"
 "* Waiting Another Move: This state can be seen when a move is waiting for another one, for example in a chained flow.\n"
@@ -23,190 +26,242 @@ msgid ""
 "* Available: When products are reserved, it is set to 'Available'.\n"
 "* Done: When the shipment is processed, the state is 'Done'."
 msgstr ""
+"*  Novo: Cando se crea o movemento de existencias e aínda non foi "
+"confirmado.\n"
+"* Á espera doutro movemento: Este estado aparece cando un movemento está á "
+"espera doutro, por exemplo nun fluxo encadeado.\n"
+"* Á espera de dispoñibilidade: Este estado alcánzase cando non hai "
+"existencias dispoñibles. Pode necesitar executar o planificador, un "
+"compoñente a fabricar...\n"
+"* Dispoñible: Cando os produtos están reservados, establécese en "
+"'Dispoñible'.\n"
+"* Feito: Cando se procesa o envío, o estado é 'Feito'."
 
 #. module: fieldservice_stock_picking
 #: model_terms:ir.ui.view,arch_db:fieldservice_stock_picking.view_fsm_order_form_inherit_stock_picking
+#, fuzzy
 msgid "Create Transfers"
-msgstr ""
+msgstr "Crear traslados"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__direction
+#, fuzzy
 msgid "Direction"
-msgstr ""
+msgstr "Dirección"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model,name:fieldservice_stock_picking.model_fsm_order
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__fsm_order_id
+#, fuzzy
 msgid "Field Service Order"
-msgstr ""
+msgstr "Orde de servizo de campo"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model,name:fieldservice_stock_picking.model_fsm_order_stock_line
+#, fuzzy
 msgid "Field Service Order Material Line"
-msgstr ""
+msgstr "Liña de material da orde de servizo de campo"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model,name:fieldservice_stock_picking.model_fsm_template
+#, fuzzy
 msgid "Field Service Order Template"
-msgstr ""
+msgstr "Modelo de pedido de servizo de campo"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields.selection,name:fieldservice_stock_picking.selection__fsm_order_stock_line__direction__incoming
+#, fuzzy
 msgid "Incoming"
-msgstr ""
+msgstr "Entrante"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order__incoming_picking_type_id
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_template__incoming_picking_type_id
+#, fuzzy
 msgid "Incoming Operation Type"
-msgstr ""
+msgstr "Tipo de operación de entrada"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order__incoming_line_ids
 #: model_terms:ir.ui.view,arch_db:fieldservice_stock_picking.view_fsm_order_form_inherit_stock_picking
+#, fuzzy
 msgid "Incoming Products"
-msgstr ""
+msgstr "Produtos de entrada"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,help:fieldservice_stock_picking.field_fsm_template__incoming_picking_type_id
+#, fuzzy
 msgid ""
 "Operation type used by default on orders of this template to create the "
 "transfer that receives materials back from the field service location. When "
 "empty, the warehouse default is used."
 msgstr ""
+"Tipo de operación usado de forma predeterminada nas ordes deste modelo para "
+"crear o traslado que recibe os materiais de volta desde a localización do "
+"servizo de campo. Cando está baleiro, úsase o predeterminado do almacén."
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,help:fieldservice_stock_picking.field_fsm_template__outgoing_picking_type_id
+#, fuzzy
 msgid ""
 "Operation type used by default on orders of this template to create the "
 "transfer that sends materials out to the field service location. When empty,"
 " the warehouse default is used."
 msgstr ""
+"Tipo de operación usado de forma predeterminada nas ordes deste modelo para "
+"crear o traslado que envía os materiais á localización do servizo de campo. "
+"Cando está baleiro, úsase o predeterminado do almacén."
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,help:fieldservice_stock_picking.field_fsm_order__incoming_picking_type_id
+#, fuzzy
 msgid ""
 "Operation type used to create the transfer that receives materials back from"
 " the field service location."
 msgstr ""
+"Tipo de operación usado para crear o traslado que recibe os materiais de "
+"volta desde a localización do servizo de campo."
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,help:fieldservice_stock_picking.field_fsm_order__outgoing_picking_type_id
+#, fuzzy
 msgid ""
 "Operation type used to create the transfer that sends materials out to the "
 "field service location."
 msgstr ""
+"Tipo de operación usado para crear o traslado que envía os materiais á "
+"localización do servizo de campo."
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields.selection,name:fieldservice_stock_picking.selection__fsm_order_stock_line__direction__outgoing
+#, fuzzy
 msgid "Outgoing"
-msgstr ""
+msgstr "Saínte"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order__outgoing_picking_type_id
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_template__outgoing_picking_type_id
+#, fuzzy
 msgid "Outgoing Operation Type"
-msgstr ""
+msgstr "Tipo de operación de saída"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order__outgoing_line_ids
 #: model_terms:ir.ui.view,arch_db:fieldservice_stock_picking.view_fsm_order_form_inherit_stock_picking
+#, fuzzy
 msgid "Outgoing Products"
-msgstr ""
+msgstr "Produtos de saída"
 
 #. module: fieldservice_stock_picking
 #. odoo-python
 #: code:addons/fieldservice_stock_picking/models/fsm_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Please set the %s operation type on the field service order before creating "
 "transfers."
 msgstr ""
+"Estableza o tipo de operación %s na orde de servizo de campo antes de crear "
+"os traslados."
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__product_uom_qty
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__state
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__move_id
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: fieldservice_stock_picking
 #. odoo-python
 #: code:addons/fieldservice_stock_picking/models/fsm_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "There is nothing to transfer. Add outgoing or incoming products that are not"
 " part of a transfer yet."
 msgstr ""
+"Non hai nada que trasladar. Engada produtos de saída ou de entrada que aínda "
+"non formen parte dun traslado."
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__picking_id
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: fieldservice_stock_picking
 #: model:ir.model.fields,field_description:fieldservice_stock_picking.field_fsm_order_stock_line__product_uom_id
+#, fuzzy
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: fieldservice_stock_picking
 #. odoo-python
 #: code:addons/fieldservice_stock_picking/models/fsm_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "incoming"
-msgstr ""
+msgstr "entrante"
 
 #. module: fieldservice_stock_picking
 #. odoo-python
 #: code:addons/fieldservice_stock_picking/models/fsm_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "outgoing"
-msgstr ""
+msgstr "saínte"
