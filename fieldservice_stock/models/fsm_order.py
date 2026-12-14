@@ -49,6 +49,11 @@ class FSMOrder(models.Model):
         string="Operations",
         domain=lambda self: self._get_move_domain(),
     )
+    material_line_ids = fields.One2many(
+        "fsm.order.line",
+        "order_id",
+        string="Materials",
+    )
 
     @api.depends("picking_ids")
     def _compute_picking_ids(self):

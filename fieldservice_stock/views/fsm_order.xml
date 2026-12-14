@@ -42,6 +42,13 @@
                         </group>
                         <group id="stock-right" />
                     </group>
+                    <field name="material_line_ids">
+                        <list editable="bottom">
+                            <field name="product_id" />
+                            <field name="product_uom_qty" />
+                            <field name="product_uom_id" />
+                        </list>
+                    </field>
                     <field name="move_ids" readonly="1" invisible="move_ids == False">
                         <list
                             decoration-muted="state == 'cancel'"

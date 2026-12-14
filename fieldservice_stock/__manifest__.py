@@ -4,7 +4,7 @@
 {
     "name": "Field Service - Stock",
     "summary": "Integrate the logistics operations with Field Service",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Field Service",
     "author": "Gray Matter Logic, Brian McMaster, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/field-service",
@@ -12,6 +12,7 @@
     "data": [
         "security/ir.model.access.csv",
         "data/fsm_stock_data.xml",
+        "data/product_data.xml",
         "views/res_territory.xml",
         "views/fsm_location.xml",
         "views/fsm_order.xml",
