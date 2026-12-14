@@ -3,7 +3,7 @@
 {
     "name": "Field Service Vehicles",
     "summary": "Manage Field Service vehicles and assign drivers",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Field Service",
     "author": "Gray Matter Logic, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/field-service",
