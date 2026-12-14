@@ -3,7 +3,7 @@
 {
     "name": "Field Service - Timesheet",
     "summary": "Timesheet on Field Service Orders",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "license": "AGPL-3",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "category": "Project",
@@ -17,6 +17,8 @@
         "fieldservice_project",
     ],
     "data": [
+        "security/ir_rule.xml",
+        "data/project_data.xml",
         "views/fsm_order.xml",
         "views/hr_timesheet.xml",
         "report/report_timesheet_templates.xml",

@@ -37,6 +37,21 @@ class TestFSMTimesheet(FSMCommon):
             }
         )
 
+    def test_employee_order_gets_timesheet_project(self):
+        person = self.env["fsm.person"].create({"name": "Timesheet Worker"})
+        self.assertEqual(person.worker_type, "employee")
+        self.assertTrue(person.employee_id)
+        order = self.Order.create(
+            {
+                "location_id": self.test_location.id,
+                "person_id": person.id,
+            }
+        )
+        self.assertEqual(
+            order.project_id,
+            self.env.ref("fieldservice_timesheet.fsm_timesheet_project"),
+        )
+
     def test_timesheet_linked_to_fsm_order(self):
         timesheet = self.Timesheet.create(
             {
