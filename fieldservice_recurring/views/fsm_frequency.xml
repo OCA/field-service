@@ -44,59 +44,35 @@
                         </group>
                     </group>
                     <group>
-                        <div>
-                            <group>
-                                <field name="use_byweekday" />
-                            </group>
-                            <div invisible="not use_byweekday" name="weekdays">
-                                <group>
-                                    <field name="mo" />
-                                    <field name="tu" />
-                                    <field name="we" />
-                                    <field name="th" />
-                                    <field name="fr" />
-                                    <field name="sa" />
-                                    <field name="su" />
-                                </group>
-                            </div>
-                            <group>
-                                <field name="use_bymonthday" />
-                            </group>
-                            <div invisible="not use_bymonthday" name="monthday">
-                                <group>
-                                    <field name="month_day" />
-                                </group>
-                            </div>
-                            <group>
-                                <field name="use_setpos" />
-                            </group>
-                            <div invisible="not use_setpos" name="setpos">
-                                <group>
-                                    <field name="set_pos" />
-                                </group>
-                            </div>
-                        </div>
-                        <div>
-                            <group>
-                                <field name="use_bymonth" />
-                            </group>
-                            <div invisible="not use_bymonth" name="months">
-                                <group>
-                                    <field name="jan" />
-                                    <field name="feb" />
-                                    <field name="mar" />
-                                    <field name="apr" />
-                                    <field name="may" />
-                                    <field name="jun" />
-                                    <field name="jul" />
-                                    <field name="aug" />
-                                    <field name="sep" />
-                                    <field name="oct" />
-                                    <field name="nov" />
-                                    <field name="dec" />
-                                </group>
-                            </div>
-                        </div>
+                        <group>
+                            <field name="use_byweekday" />
+                            <field name="mo" invisible="not use_byweekday" />
+                            <field name="tu" invisible="not use_byweekday" />
+                            <field name="we" invisible="not use_byweekday" />
+                            <field name="th" invisible="not use_byweekday" />
+                            <field name="fr" invisible="not use_byweekday" />
+                            <field name="sa" invisible="not use_byweekday" />
+                            <field name="su" invisible="not use_byweekday" />
+                            <field name="use_bymonthday" />
+                            <field name="month_day" invisible="not use_bymonthday" />
+                            <field name="use_setpos" />
+                            <field name="set_pos" invisible="not use_setpos" />
+                        </group>
+                        <group>
+                            <field name="use_bymonth" />
+                            <field name="jan" invisible="not use_bymonth" />
+                            <field name="feb" invisible="not use_bymonth" />
+                            <field name="mar" invisible="not use_bymonth" />
+                            <field name="apr" invisible="not use_bymonth" />
+                            <field name="may" invisible="not use_bymonth" />
+                            <field name="jun" invisible="not use_bymonth" />
+                            <field name="jul" invisible="not use_bymonth" />
+                            <field name="aug" invisible="not use_bymonth" />
+                            <field name="sep" invisible="not use_bymonth" />
+                            <field name="oct" invisible="not use_bymonth" />
+                            <field name="nov" invisible="not use_bymonth" />
+                            <field name="dec" invisible="not use_bymonth" />
+                        </group>
                     </group>
                 </sheet>
             </form>
