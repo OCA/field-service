@@ -5,6 +5,7 @@ from . import (
     res_territory,
     fsm_location,
     fsm_order,
+    fsm_order_line,
     stock_move,
     stock_reference,
     stock_rule,

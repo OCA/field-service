@@ -30,6 +30,19 @@ class TestFSMStockCommon(FSMCommon):
         )
         cls.customer = cls.env["res.partner"].create({"name": "SuperPartner"})
 
+    def test_material_line_creates_stock_move(self):
+        order = self.FSMOrder.create({"location_id": self.test_location.id})
+        line = self.env["fsm.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": self.Product.id,
+                "product_uom_qty": 2.0,
+            }
+        )
+        self.assertTrue(line.move_id)
+        self.assertEqual(line.move_id.product_uom_qty, 2.0)
+        self.assertEqual(line.move_id.fsm_order_id, order)
+
     def test_fsm_orders(self):
         """Test creating new workorders, and test following functions."""
         # Create an Orders
