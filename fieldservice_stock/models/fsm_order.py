@@ -54,7 +54,6 @@ class FSMOrder(models.Model):
                 lambda p: p.picking_type_id.code == "incoming"
             )
             order.return_count = len(incoming_pickings.ids)
-            order.move_ids = order.picking_ids.mapped("move_ids")
 
     @api.onchange("person_id")
     def _onchange_person_id(self):

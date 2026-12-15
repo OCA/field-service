@@ -149,3 +149,56 @@ class TestFSMStockCommon(TransactionCase):
         order2.action_view_delivery()
         order3.action_view_returns()
         order.action_view_returns()
+
+
+class TestFSMStockPickingLink(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Picking = cls.env["stock.picking"]
+        cls.Move = cls.env["stock.move"]
+        cls.product = cls.env["product.product"].create(
+            {"name": "FSM product", "type": "consu"}
+        )
+        cls.warehouse = cls.env["stock.warehouse"].search([], limit=1)
+        cls.customer_location = cls.env.ref("stock.stock_location_customers")
+        cls.order = cls.env["fsm.order"].create(
+            {"location_id": cls.env.ref("fieldservice.test_location").id}
+        )
+
+    def _create_picking(self, order):
+        return self.Picking.create(
+            {
+                "picking_type_id": self.warehouse.out_type_id.id,
+                "location_id": self.warehouse.lot_stock_id.id,
+                "location_dest_id": self.customer_location.id,
+                "fsm_order_id": order.id,
+                "move_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "move",
+                            "product_id": self.product.id,
+                            "product_uom_qty": 1,
+                            "product_uom": self.product.uom_id.id,
+                            "location_id": self.warehouse.lot_stock_id.id,
+                            "location_dest_id": self.customer_location.id,
+                        },
+                    )
+                ],
+            }
+        )
+
+    def test_picking_links_its_moves_to_order(self):
+        picking = self._create_picking(self.order)
+        self.assertEqual(picking.move_ids.fsm_order_id, self.order)
+        self.assertIn(picking.move_ids, self.order.move_ids)
+
+    def test_reading_counts_does_not_write_moves(self):
+        picking = self._create_picking(self.order)
+        picking.move_ids.write({"fsm_order_id": False})
+        self.order.invalidate_recordset()
+        # reading the counts must not re-link moves (the compute used to write them)
+        self.assertEqual(self.order.delivery_count, 1)
+        self.assertFalse(picking.move_ids.fsm_order_id)
