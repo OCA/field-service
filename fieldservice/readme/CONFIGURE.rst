@@ -84,7 +84,7 @@ Manage Tags
 
 Tags can be used to filter and report on field service orders
 
-#. Go to *Field Service > Configuration > Orders > Tags*
+#. Go to *Field Service > Configuration > Service Orders > Tags*
 #. Create or select a tag
 #. Set the tag name
 #. Set a color index for the tag

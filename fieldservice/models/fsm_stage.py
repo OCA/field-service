@@ -42,7 +42,7 @@ class FSMStage(models.Model):
     description = fields.Text(translate=True)
     stage_type = fields.Selection(
         [
-            ("order", "Order"),
+            ("order", "Service Order"),
             ("equipment", "Equipment"),
             ("location", "Location"),
             ("worker", "Worker"),

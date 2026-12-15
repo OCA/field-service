@@ -8,7 +8,7 @@ class Meeting(models.Model):
     _inherit = "calendar.event"
 
     fsm_order_id = fields.One2many(
-        string="Order id",
+        string="Service Order",
         comodel_name="fsm.order",
         inverse_name="calendar_event_id",
     )

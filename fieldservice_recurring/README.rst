@@ -59,7 +59,7 @@ To configure this module, you need to:
 
 * Setup your Frequencies to establish recurring rules
 
-1. In fieldservice app go to Menu > Configuration > Orders > Frequencies
+1. In fieldservice app go to Menu > Configuration > Service Orders > Frequencies
 2. Create a Frequency
 3. Setup your Frequency by giving it a descriptive name, set your interval
    and the interval type. Use the additional settings to build a recurring rule
@@ -68,7 +68,7 @@ To configure this module, you need to:
 
 * Setup your Frequency Rule Sets used to calculate recurring order dates
 
-1. In fieldservice app go to Menu > Configuration > Orders > Frequency Rule Set
+1. In fieldservice app go to Menu > Configuration > Service Orders > Frequency Rule Set
 2. Create a Frequency Rule Set
 3. Setup your Frequency Rule by first giving it a descriptive name. Complete
    the form by entering the number of days ahead this rule will schedule work.
@@ -78,7 +78,7 @@ To configure this module, you need to:
 
 * Setup your recurring order templates to define standard recurring orders
 
-1. In fieldservice app go to Menu > Configuration > Orders > Recurring Templates
+1. In fieldservice app go to Menu > Configuration > Service Orders > Recurring Templates
 2. Name the template and set fields to define which order template is repeated
    and what Frequency Rule Set will be used
 
@@ -87,7 +87,7 @@ Usage
 
 To use this module, you need to:
 
-* In fieldservice app go to Menu > Operations > Recurring Orders
+* In fieldservice app go to Menu > Operations > Recurring Service Orders
 * Create a new Recurring Order model
 * Select a Recurring Template and modify as needed.
 * Set other fields for fsm location, etc

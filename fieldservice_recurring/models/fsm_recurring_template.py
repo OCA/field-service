@@ -18,7 +18,7 @@ class FSMRecurringTemplate(models.Model):
     )
     fsm_order_template_id = fields.Many2one(
         "fsm.template",
-        string="Order Template",
+        string="Service Order Template",
         help="This is the order template that will be recurring",
     )
     company_id = fields.Many2one("res.company", "Company")

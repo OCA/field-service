@@ -128,7 +128,7 @@ Manage Tags
 
 Tags can be used to filter and report on field service orders
 
-#. Go to *Field Service > Configuration > Orders > Tags*
+#. Go to *Field Service > Configuration > Service Orders > Tags*
 #. Create or select a tag
 #. Set the tag name
 #. Set a color index for the tag
@@ -177,7 +177,7 @@ Process Orders
 Once you have established your data, you can begin processing field service
 orders.
 
-#. Go to *Field Service > Dashboard > Orders*
+#. Go to *Field Service > Dashboard > Service Orders*
 #. Create or select an order
 #. Enter relevant details for the order
 #. Process order through each stage as defined by your business requirements

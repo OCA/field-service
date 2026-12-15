@@ -65,15 +65,18 @@ class FSMTeam(models.Model):
     order_ids = fields.One2many(
         "fsm.order",
         "team_id",
-        string="Orders",
+        string="Service Orders",
         domain=[("stage_id.is_closed", "=", False)],
     )
-    order_count = fields.Integer(compute="_compute_order_count", string="Orders Count")
+    order_count = fields.Integer(
+        compute="_compute_order_count", string="Service Orders Count"
+    )
     order_need_assign_count = fields.Integer(
-        compute="_compute_order_need_assign_count", string="Orders to Assign"
+        compute="_compute_order_need_assign_count", string="Service Orders to Assign"
     )
     order_need_schedule_count = fields.Integer(
-        compute="_compute_order_need_schedule_count", string="Orders to Schedule"
+        compute="_compute_order_need_schedule_count",
+        string="Service Orders to Schedule",
     )
     sequence = fields.Integer(default=1, help="Used to sort teams. Lower is better.")
     company_id = fields.Many2one(

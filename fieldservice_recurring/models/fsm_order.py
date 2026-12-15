@@ -10,7 +10,7 @@ class FSMOrder(models.Model):
     _inherit = "fsm.order"
 
     fsm_recurring_id = fields.Many2one(
-        "fsm.recurring", "Recurring Order", readonly=True
+        "fsm.recurring", "Recurring Service Order", readonly=True
     )
 
     @api.model_create_multi
