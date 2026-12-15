@@ -11,7 +11,7 @@ class FSMRecurringTemplate(models.Model):
 
     name = fields.Char(required=True)
     active = fields.Boolean(default=True)
-    description = fields.Text()
+    description = fields.Html()
     fsm_frequency_set_id = fields.Many2one("fsm.frequency.set", "Frequency Set")
     max_orders = fields.Integer(
         string="Maximum Orders", help="Maximium number of orders that will be created"

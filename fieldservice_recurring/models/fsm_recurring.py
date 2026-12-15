@@ -45,7 +45,7 @@ class FSMRecurringOrder(models.Model):
     location_id = fields.Many2one(
         "fsm.location", string="Location", index=True, required=True
     )
-    description = fields.Text()
+    description = fields.Html()
     fsm_frequency_set_id = fields.Many2one(
         "fsm.frequency.set",
         "Frequency Set",

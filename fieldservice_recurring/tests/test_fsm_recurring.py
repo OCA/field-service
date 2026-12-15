@@ -334,3 +334,5 @@ class FSMRecurringCase(TransactionCase):
         # The duration and team of the recurring order win over the template
         self.assertEqual(order.scheduled_duration, recurring.scheduled_duration)
         self.assertEqual(order.team_id, recurring.team_id)
+        # The template description is added unchanged to the order
+        self.assertEqual(order.description, recurring.description)
