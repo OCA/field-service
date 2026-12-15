@@ -2,7 +2,7 @@ import json
 
 from odoo.exceptions import AccessError
 from odoo.http import Request
-from odoo.tests.common import HttpCase, TransactionCase, tagged
+from odoo.tests.common import HttpCase, TransactionCase, new_test_user, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -36,6 +36,18 @@ class TestUsersHttp(HttpCase, TransactionCase):
 
         # Check Forbidden response from API
         self.assertEqual(response.status_code, 403)
+
+    def test_portal_home_fsm_orders_entry(self):
+        """The FSM Orders entry of the portal home is displayed without orders"""
+        new_test_user(self.env, login="fsm_portal_no_order", groups="base.group_portal")
+        self.browser_js(
+            "/my",
+            "console.log('test successful')",
+            ready="!!document.querySelector("
+            "'.o_portal_index_card:not(.d-none) a[title=\"FSM Orders\"]')",
+            login="fsm_portal_no_order",
+            timeout=60,
+        )
 
     def test_fsm_order_access(self):
         order_id = self.env["fsm.order"].search([])[0].id
