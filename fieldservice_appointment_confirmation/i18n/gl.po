@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,body_html:fieldservice_appointment_confirmation.mail_template_appointment_request
@@ -103,6 +105,7 @@ msgstr ""
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,body_html:fieldservice_appointment_confirmation.mail_template_appointment_confirmed
+#, fuzzy
 msgid ""
 "<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
 "                <p>The customer has <strong>confirmed</strong> the appointment.</p>\n"
@@ -119,592 +122,753 @@ msgid ""
 "            </div>\n"
 "        "
 msgstr ""
+"<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-"
+"serif;color:#333;\">\n"
+"                <p>O cliente <strong>confirmou</strong> a cita.</p>\n"
+"                <ul>\n"
+"                    <li>Orde: <t t-out=\"object.name or ''\"/></li>\n"
+"                    <li>Confirmada o:\n"
+"                            <t t-out=\"format_datetime"
+"(object.appointment_confirmed_date) or ''\"/>\n"
+"                        </li>\n"
+"                    <li>Programada para:\n"
+"                            <t t-out=\"format_datetime"
+"(object.scheduled_date_start) or ''\"/>\n"
+"                        </li>\n"
+"                    <li>Técnico asignado: <t t-out=\"object.person_id.name "
+"or ''\"/></li>\n"
+"                </ul>\n"
+"            </div>\n"
+"        "
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "<span class=\"text-muted\">days</span>"
-msgstr ""
+msgstr "<span class=\"text-muted\">días</span>"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "<span class=\"text-muted\">hours</span>"
-msgstr ""
+msgstr "<span class=\"text-muted\">horas</span>"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__access_warning
+#, fuzzy
 msgid "Access warning"
-msgstr ""
+msgstr "Advertencia de acceso"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__res_domain
+#, fuzzy
 msgid "Active domain"
-msgstr ""
+msgstr "Dominio activo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__email_add_signature
+#, fuzzy
 msgid "Add signature"
-msgstr ""
+msgstr "Engadir sinatura"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+#, fuzzy
 msgid "Add to my calendar (.ics)"
-msgstr ""
+msgstr "Engadir ao meu calendario (.ics)"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__partner_ids
+#, fuzzy
 msgid "Additional Contacts"
-msgstr ""
+msgstr "Contactos adicionais"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__record_alias_domain_id
+#, fuzzy
 msgid "Alias Domain"
-msgstr ""
+msgstr "Dominio de alias"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_stage__allow_confirmation_request
+#, fuzzy
 msgid "Allow Appointment Confirmation Request"
-msgstr ""
+msgstr "Permitir solicitude de confirmación de cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "Appointment Confirmation"
-msgstr ""
+msgstr "Confirmación de cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_confirmed_by
+#, fuzzy
 msgid "Appointment Confirmed By"
-msgstr ""
+msgstr "Cita confirmada por"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_confirmed_date
+#, fuzzy
 msgid "Appointment Confirmed On"
-msgstr ""
+msgstr "Cita confirmada o"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_state
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_form
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_list_view
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+#, fuzzy
 msgid "Appointment Status"
-msgstr ""
+msgstr "Estado da cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_state_label
+#, fuzzy
 msgid "Appointment Status Label"
-msgstr ""
+msgstr "Etiqueta do estado da cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
+#, fuzzy
 msgid "Appointment confirmed"
-msgstr ""
+msgstr "Cita confirmada"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+#, fuzzy
 msgid "Appointment rescheduled &amp; confirmed"
-msgstr ""
+msgstr "Cita reprogramada e confirmada"
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,subject:fieldservice_appointment_confirmation.mail_template_appointment_confirmed
+#, fuzzy
 msgid "Appointment {{ object.name }} confirmed"
-msgstr ""
+msgstr "Cita {{ object.name }} confirmada"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+#, fuzzy
 msgid "Assigned worker"
-msgstr ""
+msgstr "Técnico asignado"
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid "Assigned worker: %s"
-msgstr ""
+msgstr "Técnico asignado: %s"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__attachment_ids
+#, fuzzy
 msgid "Attachments"
-msgstr ""
+msgstr "Anexos"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__author_id
+#, fuzzy
 msgid "Author"
-msgstr ""
+msgstr "Autor"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__author_id
+#, fuzzy
 msgid ""
 "Author of the message. If not set, email_from may hold an email address that"
 " did not match any partner."
 msgstr ""
+"Autor da mensaxe. Se non se establece, email_from pode conter un enderezo de "
+"correo que non coincida co de ningunha empresa."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__composition_batch
+#, fuzzy
 msgid "Batch composition"
-msgstr ""
+msgstr "Composición do lote"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__body_has_template_value
+#, fuzzy
 msgid "Body content is the same as the template"
-msgstr ""
+msgstr "O contido do corpo é igual ao do modelo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_calendar_label
+#, fuzzy
 msgid "Calendar Label"
-msgstr ""
+msgstr "Etiqueta do calendario"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__can_edit_body
+#, fuzzy
 msgid "Can Edit Body"
-msgstr ""
+msgstr "Pode editar o corpo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__can_request_confirmation
+#, fuzzy
 msgid "Can Request Confirmation"
-msgstr ""
+msgstr "Pode solicitar confirmación"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_appointment_confirmation_wizard_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__use_exclusion_list
+#, fuzzy
 msgid "Check Exclusion List"
-msgstr ""
+msgstr "Verificar a lista de exclusión"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__record_company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__composition_mode
+#, fuzzy
 msgid "Composition mode"
-msgstr ""
+msgstr "Modo de redacción"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model,name:fieldservice_appointment_confirmation.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+#, fuzzy
 msgid "Confirm Appointment"
-msgstr ""
+msgstr "Confirmar cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+#, fuzzy
 msgid "Confirm new date"
-msgstr ""
+msgstr "Confirmar nova data"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+#, fuzzy
 msgid "Confirm your appointment"
-msgstr ""
+msgstr "Confirme a súa cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__confirmed
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_form
+#, fuzzy
 msgid "Confirmed"
-msgstr ""
+msgstr "Confirmado"
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid "Confirmed (rescheduled)"
-msgstr ""
+msgstr "Confirmada (reprogramada)"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+#, fuzzy
 msgid "Confirmed Appointments"
-msgstr ""
+msgstr "Citas confirmadas"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__reply_to_force_new
+#, fuzzy
 msgid "Considers answers as new thread"
-msgstr ""
+msgstr "Considere as respostas como un novo fío"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__body
+#, fuzzy
 msgid "Contents"
-msgstr ""
+msgstr "Contidos"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__access_url
+#, fuzzy
 msgid "Customer Portal URL"
-msgstr ""
+msgstr "URL do portal de cliente"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+#, fuzzy
 msgid "Date &amp; time"
-msgstr ""
+msgstr "Data e hora"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "Days ahead offered to the customer when rescheduling."
-msgstr ""
+msgstr "Días de antelación ofrecidos ao cliente ao reprogramar."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__auto_delete
+#, fuzzy
 msgid "Delete Emails"
-msgstr ""
+msgstr "Eliminar correos electrónicos"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__email_layout_xmlid
+#, fuzzy
 msgid "Email Notification Layout"
-msgstr ""
+msgstr "Deseño da notificación de correo electrónico"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__email_from
+#, fuzzy
 msgid ""
 "Email address of the sender. This field is set when no matching partner is "
 "found and replaces the author_id field in the chatter."
 msgstr ""
+"Enderezo de correo do remitente. Este campo establécese cando non se atopa "
+"ningún contacto que coincida e substitúe o campo author_id no chatter."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model,name:fieldservice_appointment_confirmation.model_fsm_appointment_confirmation_wizard
+#, fuzzy
 msgid "FSM Appointment Confirmation Composer"
-msgstr ""
+msgstr "Redactor de confirmación de cita FSM"
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,name:fieldservice_appointment_confirmation.mail_template_appointment_request
+#, fuzzy
 msgid "FSM Appointment: Confirmation Request"
-msgstr ""
+msgstr "Cita FSM: solicitude de confirmación"
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,name:fieldservice_appointment_confirmation.mail_template_appointment_confirmed
+#, fuzzy
 msgid "FSM Appointment: Confirmed Notification"
-msgstr ""
+msgstr "Cita FSM: notificación de confirmación"
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,name:fieldservice_appointment_confirmation.mail_template_appointment_rescheduled
+#, fuzzy
 msgid "FSM Appointment: Rescheduled (customer)"
-msgstr ""
+msgstr "Cita FSM: reprogramada (cliente)"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "Field Service Appointments"
-msgstr ""
+msgstr "Citas de Field Service"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model,name:fieldservice_appointment_confirmation.model_fsm_order
+#, fuzzy
 msgid "Field Service Order"
-msgstr ""
+msgstr "Orde de servizo de campo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model,name:fieldservice_appointment_confirmation.model_fsm_stage
+#, fuzzy
 msgid "Field Service Stage"
-msgstr ""
+msgstr "Etapa de servizo de campo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__email_from
+#, fuzzy
 msgid "From"
-msgstr ""
+msgstr "Desde"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "Granularity of the time slots offered when rescheduling."
-msgstr ""
+msgstr "Granularidade dos intervalos de tempo ofrecidos ao reprogramar."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_slot_duration_hours
+#, fuzzy
 msgid ""
 "Granularity, in hours, of the time slots offered to the customer when "
 "rescheduling an appointment."
 msgstr ""
+"Granularidade, en horas, dos intervalos de tempo ofrecidos ao cliente ao "
+"reprogramar unha cita."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_stage__allow_confirmation_request
+#, fuzzy
 msgid ""
 "If enabled, field service orders in this stage display the button to request"
 " an appointment confirmation from the customer."
 msgstr ""
+"Se está activado, as ordes de servizo desta etapa amosan o botón para "
+"solicitar ao cliente a confirmación da cita."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__scheduled_date
+#, fuzzy
 msgid ""
 "In comment mode: if set, postpone notifications sending. In mass mail mode: "
 "if sent, send emails after that date. This date is considered as being in "
 "UTC timezone."
 msgstr ""
+"En modo comentario: se se establece, adía o envío de notificacións. En modo "
+"de correo masivo: se se establece, envía os correos electrónicos despois "
+"desa data. Esta data considérase na zona horaria UTC."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__is_mail_template_editor
+#, fuzzy
 msgid "Is Editor"
-msgstr ""
+msgstr "É un editor"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__subtype_is_log
+#, fuzzy
 msgid "Is a log"
-msgstr ""
+msgstr "É un rexistro"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__auto_delete_keep_log
+#, fuzzy
 msgid "Keep Message Copy"
-msgstr ""
+msgstr "Conservar copia da mensaxe"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__auto_delete_keep_log
+#, fuzzy
 msgid ""
 "Keep a copy of the email content if emails are removed (mass mailing only)"
 msgstr ""
+"Conserve unha copia do contido do correo electrónico se os correos se "
+"eliminan (só envíos masivos)"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__lang
+#, fuzzy
 msgid "Language"
-msgstr ""
+msgstr "Idioma"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__mail_activity_type_id
+#, fuzzy
 msgid "Mail Activity Type"
-msgstr ""
+msgstr "Tipo de actividade do correo electrónico"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__reply_to_force_new
+#, fuzzy
 msgid ""
 "Manage answers as new incoming emails instead of replies going to the same "
 "thread."
 msgstr ""
+"Xestione as respostas como correos electrónicos entrantes novos en lugar de "
+"respostas ao mesmo fío."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__message_type
+#, fuzzy
 msgid ""
 "Message type: email for email message, notification for system message, "
 "comment for other messages such as user replies"
 msgstr ""
+"Tipo de mensaxe: email para mensaxes de correo, notification para mensaxes "
+"do sistema, comment para outros tipos de mensaxe como respostas de usuarios."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_reschedule_window_days
+#, fuzzy
 msgid ""
 "Number of days ahead offered to the customer when rescheduling an "
 "appointment."
 msgstr ""
+"Número de días de antelación ofrecidos ao cliente ao reprogramar unha cita."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__lang
+#, fuzzy
 msgid ""
 "Optional translation language (ISO code) to select when sending out an "
 "email. If not set, the english version will be used. This should usually be "
 "a placeholder expression that provides the appropriate language, e.g. {{ "
 "object.partner_id.lang }}."
 msgstr ""
+"Idioma de tradución opcional (código ISO) a seleccionar para o envío de "
+"correos electrónicos. Se non se selecciona esta opción, utilizarase a "
+"versión en inglés. Polo xeral, úsase unha expresión de marcador de posición "
+"para indicar o idioma adecuado, por exemplo, {{ object.partner_id.lang }}."
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid ""
 "Order %(name)s has no assigned worker, so its appointment cannot be "
 "confirmed or rescheduled."
 msgstr ""
+"A orde %(name)s non ten ningún traballador asignado, polo que a súa cita non "
+"se pode confirmar nin reprogramar."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__appointment_calendar_label
+#, fuzzy
 msgid ""
 "Order name shown in the calendar, prefixed with a mark when the appointment "
 "is confirmed."
 msgstr ""
+"Nome da orde amosado no calendario, cunha marca diante cando a cita está "
+"confirmada."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__reply_to_mode
+#, fuzzy
 msgid ""
 "Original Discussion: Answers go in the original document discussion thread. \n"
 " Another Email Address: Answers go to the email address mentioned in the tracking message-id instead of original document discussion thread. \n"
 " This has an impact on the generated message-id."
 msgstr ""
+"Conversación orixinal: as respostas diríxense ao fío de conversación do "
+"documento orixinal.\n"
+"Outro enderezo de correo electrónico: as respostas diríxense ao enderezo de "
+"correo electrónico mencionado no message-id de seguimento en lugar de ao fío "
+"de discusión do documento orixinal.\n"
+"Isto ten un impacto no message-id xerado."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__mail_server_id
+#, fuzzy
 msgid "Outgoing mail server"
-msgstr ""
+msgstr "Servidor de correo saínte"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__parent_id
+#, fuzzy
 msgid "Parent Message"
-msgstr ""
+msgstr "Mensaxe pai"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__pending
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+#, fuzzy
 msgid "Pending Confirmation"
-msgstr ""
+msgstr "Confirmación pendente"
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,subject:fieldservice_appointment_confirmation.mail_template_appointment_request
+#, fuzzy
 msgid "Please confirm your appointment {{ object.name }}"
-msgstr ""
+msgstr "Confirme a súa cita {{ object.name }}"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_invalid
+#, fuzzy
 msgid "Please contact us:"
-msgstr ""
+msgstr "Contacte connosco:"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+#, fuzzy
 msgid "Please review the details and confirm."
-msgstr ""
+msgstr "Revise os detalles e confirme."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__access_url
+#, fuzzy
 msgid "Portal Access URL"
-msgstr ""
+msgstr "URL de acceso ao portal"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__record_name
+#, fuzzy
 msgid "Record Name"
-msgstr ""
+msgstr "Nome do rexistro"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__res_ids
+#, fuzzy
 msgid "Related Document IDs"
-msgstr ""
+msgstr "IDs dos documentos relacionados"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__model
+#, fuzzy
 msgid "Related Document Model"
-msgstr ""
+msgstr "Modelo de documento relacionado"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__render_model
+#, fuzzy
 msgid "Rendering Model"
-msgstr ""
+msgstr "Modelo de visualización"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__reply_to_mode
+#, fuzzy
 msgid "Replies"
-msgstr ""
+msgstr "Respostas"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__reply_to
+#, fuzzy
 msgid "Reply To"
-msgstr ""
+msgstr "Responder a"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__reply_to
+#, fuzzy
 msgid ""
 "Reply email address. Setting the reply_to bypasses the automatic thread "
 "creation."
 msgstr ""
+"Enderezo de correo electrónico de resposta. Ao establecer o reply_to omítese "
+"a creación automática de fíos."
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_appointment_confirmation_wizard_form
+#, fuzzy
 msgid "Request Appointment Confirmation"
-msgstr ""
+msgstr "Solicitar confirmación de cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_form
+#, fuzzy
 msgid "Request Confirmation"
-msgstr ""
+msgstr "Solicitar confirmación"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__requested
+#, fuzzy
 msgid "Requested"
-msgstr ""
+msgstr "Solicitada"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+#, fuzzy
 msgid "Reschedule"
-msgstr ""
+msgstr "Reprogramar"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_reschedule_count
+#, fuzzy
 msgid "Reschedule Count"
-msgstr ""
+msgstr "Nº de reprogramacións"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "Reschedule Slot Duration"
-msgstr ""
+msgstr "Duración do intervalo de reprogramación"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_slot_duration_hours
+#, fuzzy
 msgid "Reschedule Slot Duration (hours)"
-msgstr ""
+msgstr "Duración do intervalo de reprogramación (horas)"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+#, fuzzy
 msgid "Reschedule Window"
-msgstr ""
+msgstr "Xanela de reprogramación"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_reschedule_window_days
+#, fuzzy
 msgid "Reschedule Window (days)"
-msgstr ""
+msgstr "Xanela de reprogramación (días)"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+#, fuzzy
 msgid "Reschedule your appointment"
-msgstr ""
+msgstr "Reprograme a súa cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__rescheduled
+#, fuzzy
 msgid "Rescheduled"
-msgstr ""
+msgstr "Reprogramada"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+#, fuzzy
 msgid "Rescheduled Appointments"
-msgstr ""
+msgstr "Citas reprogramadas"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__res_domain_user_id
+#, fuzzy
 msgid "Responsible"
-msgstr ""
+msgstr "Responsable"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__scheduled_date
+#, fuzzy
 msgid "Scheduled Date"
-msgstr ""
+msgstr "Data programada"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__access_token
+#, fuzzy
 msgid "Security Token"
-msgstr ""
+msgstr "Token de seguridade"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_appointment_confirmation_wizard_form
+#, fuzzy
 msgid "Send"
-msgstr ""
+msgstr "Enviar"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__force_send
+#, fuzzy
 msgid "Send mailing or notifications directly"
-msgstr ""
+msgstr "Enviar correo ou notificacións directamente"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
@@ -713,150 +877,190 @@ msgstr ""
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__subject
+#, fuzzy
 msgid "Subject"
-msgstr ""
+msgstr "Asunto"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_appointment_confirmation_wizard_form
+#, fuzzy
 msgid "Subject..."
-msgstr ""
+msgstr "Asunto..."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__subtype_id
+#, fuzzy
 msgid "Subtype"
-msgstr ""
+msgstr "Subtipo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__template_name
+#, fuzzy
 msgid "Template Name"
-msgstr ""
+msgstr "Nome do modelo"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
+#, fuzzy
 msgid "Thank you! Your appointment"
-msgstr ""
+msgstr "Grazas! A súa cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_invalid
+#, fuzzy
 msgid ""
 "The appointment link has expired or the order can no\n"
 "                            longer be modified online."
-msgstr ""
+msgstr "A ligazón da cita caducou ou a orde xa non se pode modificar en liña."
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid ""
 "The customer %(name)s confirmed the appointment scheduled for %(date)s."
-msgstr ""
+msgstr "O cliente %(name)s confirmou a cita programada para %(date)s."
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid ""
 "The customer rescheduled and confirmed the appointment.<br/>Original date: "
 "%(old)s<br/>New date: %(new)s"
 msgstr ""
+"O cliente reprogramou e confirmou a cita.<br/>Data orixinal: %(old)s<br/>"
+"Nova data: %(new)s"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+#, fuzzy
 msgid "The selected slot is no longer available. Please pick another one."
-msgstr ""
+msgstr "O intervalo seleccionado xa non está dispoñible. Escolla outro."
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid "The selected time slot is no longer available."
-msgstr ""
+msgstr "O intervalo de tempo seleccionado xa non está dispoñible."
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+#, fuzzy
 msgid ""
 "There are no available slots at the moment. Please\n"
 "                                contact us to arrange a new date."
 msgstr ""
+"Non hai intervalos dispoñibles neste momento. Contacte connosco para acordar "
+"unha nova data."
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_invalid
+#, fuzzy
 msgid "This link is no longer available"
-msgstr ""
+msgstr "Esta ligazón xa non está dispoñible"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__auto_delete
+#, fuzzy
 msgid ""
 "This option permanently removes any track of email after it's been sent, "
 "including from the Technical menu in the Settings, in order to preserve "
 "storage space of your Odoo database."
 msgstr ""
+"Esta opción elimina calquera rastro do envío do correo, incluído o menú "
+"Técnico nos Axustes, para preservar o espazo de almacenamento da súa base de "
+"datos Odoo."
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid ""
 "This order does not meet the prerequisites to request an appointment "
 "confirmation (enabled stage, assigned worker, scheduled date and customer "
 "email)."
 msgstr ""
+"Esta orde non cumpre os requisitos para solicitar unha confirmación de cita "
+"(etapa activada, técnico asignado, data programada e correo electrónico do "
+"cliente)."
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__model_is_thread
+#, fuzzy
 msgid "Thread-Enabled"
-msgstr ""
+msgstr "Fíos activados"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__message_type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__template_id
+#, fuzzy
 msgid "Use template"
-msgstr ""
+msgstr "Usar modelo"
 
 #. module: fieldservice_appointment_confirmation
 #: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_appointment_confirmation_wizard__res_domain_user_id
+#, fuzzy
 msgid "Used as context used to evaluate composer domain"
-msgstr ""
+msgstr "Utilizado como contexto para avaliar o dominio do compositor"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+#, fuzzy
 msgid "Your appointment"
-msgstr ""
+msgstr "A súa cita"
 
 #. module: fieldservice_appointment_confirmation
 #: model:mail.template,subject:fieldservice_appointment_confirmation.mail_template_appointment_rescheduled
+#, fuzzy
 msgid "Your appointment {{ object.name }} has been rescheduled and confirmed"
-msgstr ""
+msgstr "A súa cita {{ object.name }} foi reprogramada e confirmada"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+#, fuzzy
 msgid "Your name (optional)"
-msgstr ""
+msgstr "O seu nome (opcional)"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+#, fuzzy
 msgid ""
 "Your original appointment date has already passed.\n"
 "                                Please pick a new date and time below."
 msgstr ""
+"A data orixinal da súa cita xa pasou. Escolla unha nova data e hora a "
+"continuación."
 
 #. module: fieldservice_appointment_confirmation
 #. odoo-python
 #: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+#, fuzzy
 msgid "\\nContact: %s"
 msgstr ""
+"\\n"
+"Contact: %s"
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+#, fuzzy
 msgid "and confirmed."
-msgstr ""
+msgstr "e confirmada."
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
+#, fuzzy
 msgid "has been confirmed."
-msgstr ""
+msgstr "foi confirmada."
 
 #. module: fieldservice_appointment_confirmation
 #: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+#, fuzzy
 msgid "has been moved to"
-msgstr ""
+msgstr "foi movida a"
