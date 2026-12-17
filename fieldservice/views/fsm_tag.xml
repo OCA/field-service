@@ -5,6 +5,7 @@
         <field name="model">fsm.tag</field>
         <field name="arch" type="xml">
             <tree>
+                <field name="sequence" widget="handle" />
                 <field name="full_name" />
                 <field name="company_id" groups="base.group_multi_company" />
             </tree>
@@ -23,6 +24,7 @@
                     <group>
                         <group>
                             <field name="parent_id" />
+                            <field name="sequence" />
                         </group>
                         <group>
                             <field name="color" groups="base.group_no_one" />
