@@ -178,13 +178,27 @@ class FSMAccountAnalyticCase(TransactionCase):
         self.assertEqual(analytic_line[fname], self.test_analytic_account)
         self.assertFalse(analytic_line.account_id)
         order2 = self._create_order(self.test_location)
-        with self.assertRaises(ValidationError):
+        # the error names the location to fix
+        with self.assertRaisesRegex(ValidationError, self.test_location.name):
             self.AnalyticLine.create(
                 {
                     "fsm_order_id": order2.id,
                     "name": "Test02",
                 }
             )
+
+    def test_analytic_line_linked_to_order_later(self):
+        """An existing line linked afterwards to an order whose location
+        has no analytic account is refused as well."""
+        analytic_line = self.AnalyticLine.create({"name": "Test04"})
+        order = self._create_order(self.test_location)
+        with self.assertRaisesRegex(ValidationError, self.test_location.name):
+            analytic_line.fsm_order_id = order
+        # a line that already carries an analytic account is accepted
+        fname = self.test_analytic_plan._column_name()
+        analytic_line[fname] = self.test_analytic_account
+        analytic_line.fsm_order_id = order
+        self.assertEqual(analytic_line.fsm_order_id, order)
 
     def test_order_customer(self):
         """The order's customer is taken from the location when not set,

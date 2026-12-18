@@ -21,13 +21,22 @@ class AccountAnalyticLine(models.Model):
                     # Each analytic plan has its own column on the line:
                     # store the location account on the column of its plan.
                     vals[account.plan_id._column_name()] = account.id
-        lines = super().create(vals_list)
-        lines._check_fsm_order_analytic_account()
-        return lines
+        return super().create(vals_list)
 
+    @api.constrains("fsm_order_id")
     def _check_fsm_order_analytic_account(self):
+        # Checked on the stored line, not on the values: other modules
+        # (e.g. timesheets) fill the analytic account during creation.
+        # Covers both new lines and existing lines linked to an order later.
+        plan_fnames = self._get_plan_fnames()
         for line in self.filtered("fsm_order_id"):
-            if not any(line[fname] for fname in line._get_plan_fnames()):
-                raise ValidationError(
-                    self.env._("No analytic account set on the order's Location.")
+            if any(line[fname] for fname in plan_fnames):
+                continue
+            raise ValidationError(
+                self.env._(
+                    "No analytic account set on the order's Location "
+                    "%(location_name)s. Please set an analytic account on the "
+                    "Location before creating an analytic line for this order.",
+                    location_name=line.fsm_order_id.location_id.name,
                 )
+            )
