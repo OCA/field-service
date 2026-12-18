@@ -2,7 +2,10 @@
 # Copyright (C) 2019 Open Source Integrators
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from markupsafe import Markup
+
 from odoo import Command, _, fields, models
+from odoo.tools import plaintext2html
 
 
 class SaleOrderLine(models.Model):
@@ -20,9 +23,9 @@ class SaleOrderLine(models.Model):
         self.ensure_one()
         template = self.product_id.fsm_recurring_template_id
         product = self.product_id
-        note = self.name
+        note = plaintext2html(self.name)
         if template.description:
-            note += "\n " + template.description
+            note += Markup(template.description)
         return {
             "location_id": self.order_id.fsm_location_id.id,
             "start_date": self.order_id.expected_date,
