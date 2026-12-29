@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="fsm_equipment_form_view_relation" model="ir.ui.view">
+        <field name="name">fsm.equipment.form.relation</field>
+        <field name="model">fsm.equipment</field>
+        <field name="inherit_id" ref="fieldservice.fsm_equipment_form_view" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_relations"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-link"
+                >
+                    <field name="relation_count" widget="statinfo" string="Relations" />
+                </button>
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="Relations" name="relations">
+                    <div class="o_fsm_equipment_relation_section">
+                        <div class="o_fsm_equipment_relation_header">
+                            <h3
+                                class="o_fsm_equipment_relation_title"
+                            >Direct Relations</h3>
+                            <button
+                                name="action_create_direct_relation"
+                                type="object"
+                                string="Add Direct Relation"
+                                class="btn-secondary"
+                                icon="fa-plus"
+                            />
+                        </div>
+                        <field
+                            name="all_relation_ids"
+                            nolabel="1"
+                            context="{'relation_direction': 'direct'}"
+                        >
+                            <list create="false" edit="false" delete="false">
+                                <field name="equipment_id" string="Équipement" />
+                                <field name="relation_type_id" string="Type de lien" />
+                                <field
+                                    name="related_equipment_id"
+                                    string="Équipement lié"
+                                />
+                                <field name="date_start" />
+                                <field name="date_end" />
+                                <field name="active" />
+                            </list>
+                        </field>
+                    </div>
+                    <div class="o_fsm_equipment_relation_section">
+                        <div class="o_fsm_equipment_relation_header">
+                            <h3
+                                class="o_fsm_equipment_relation_title"
+                            >Inverse Relations</h3>
+                            <button
+                                name="action_create_inverse_relation"
+                                type="object"
+                                string="Add Inverse Relation"
+                                class="btn-secondary"
+                                icon="fa-plus"
+                            />
+                        </div>
+                        <field
+                            name="all_relation_ids"
+                            nolabel="1"
+                            context="{'relation_direction': 'inverse'}"
+                        >
+                            <list create="false" edit="false" delete="false">
+                                <field
+                                    name="related_equipment_id"
+                                    string="Équipement lié"
+                                />
+                                <field
+                                    name="inverse_relation_name"
+                                    string="Type de lien inverse"
+                                />
+                                <field name="equipment_id" string="Équipement" />
+                                <field name="date_start" />
+                                <field name="date_end" />
+                                <field name="active" />
+                            </list>
+                        </field>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
