@@ -17,28 +17,71 @@
             </div>
             <xpath expr="//notebook" position="inside">
                 <page string="Relations" name="relations">
-                    <group string="Direct Relations">
-                        <field name="relation_ids" nolabel="1">
-                            <list editable="bottom">
-                                <field name="relation_type_id" />
-                                <field name="related_equipment_id" />
-                                <field name="date_start" />
-                                <field name="date_end" />
-                                <field name="active" />
-                            </list>
-                        </field>
-                    </group>
-                    <group string="Inverse Relations">
-                        <field name="inverse_relation_ids" nolabel="1">
+                    <div class="o_fsm_equipment_relation_section">
+                        <div class="o_fsm_equipment_relation_header">
+                            <h3
+                                class="o_fsm_equipment_relation_title"
+                            >Direct Relations</h3>
+                            <button
+                                name="action_create_direct_relation"
+                                type="object"
+                                string="Add Direct Relation"
+                                class="btn-secondary"
+                                icon="fa-plus"
+                            />
+                        </div>
+                        <field
+                            name="all_relation_ids"
+                            nolabel="1"
+                            context="{'relation_direction': 'direct'}"
+                        >
                             <list create="false" edit="false" delete="false">
-                                <field name="equipment_id" />
-                                <field name="relation_type_id" />
+                                <field name="equipment_id" string="Équipement" />
+                                <field name="relation_type_id" string="Type de lien" />
+                                <field
+                                    name="related_equipment_id"
+                                    string="Équipement lié"
+                                />
                                 <field name="date_start" />
                                 <field name="date_end" />
                                 <field name="active" />
                             </list>
                         </field>
-                    </group>
+                    </div>
+                    <div class="o_fsm_equipment_relation_section">
+                        <div class="o_fsm_equipment_relation_header">
+                            <h3
+                                class="o_fsm_equipment_relation_title"
+                            >Inverse Relations</h3>
+                            <button
+                                name="action_create_inverse_relation"
+                                type="object"
+                                string="Add Inverse Relation"
+                                class="btn-secondary"
+                                icon="fa-plus"
+                            />
+                        </div>
+                        <field
+                            name="all_relation_ids"
+                            nolabel="1"
+                            context="{'relation_direction': 'inverse'}"
+                        >
+                            <list create="false" edit="false" delete="false">
+                                <field
+                                    name="related_equipment_id"
+                                    string="Équipement lié"
+                                />
+                                <field
+                                    name="inverse_relation_name"
+                                    string="Type de lien inverse"
+                                />
+                                <field name="equipment_id" string="Équipement" />
+                                <field name="date_start" />
+                                <field name="date_end" />
+                                <field name="active" />
+                            </list>
+                        </field>
+                    </div>
                 </page>
             </xpath>
         </field>

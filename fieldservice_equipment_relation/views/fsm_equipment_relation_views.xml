@@ -49,9 +49,20 @@
             <form string="Equipment Relation">
                 <sheet>
                     <group>
-                        <field name="equipment_id" />
-                        <field name="relation_type_id" />
-                        <field name="related_equipment_id" />
+                        <field
+                            name="equipment_id"
+                            invisible="context.get('relation_direction') == 'direct'"
+                            required="context.get('relation_direction') != 'direct'"
+                        />
+                        <field
+                            name="related_equipment_id"
+                            invisible="context.get('relation_direction') == 'inverse'"
+                            required="context.get('relation_direction') != 'inverse'"
+                        />
+                        <field
+                            name="relation_type_id"
+                            context="{'relation_direction': context.get('relation_direction', 'direct')}"
+                        />
                         <field name="date_start" />
                         <field name="date_end" />
                         <field name="active" />

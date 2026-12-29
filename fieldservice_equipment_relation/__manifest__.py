@@ -19,6 +19,11 @@
         "views/menu.xml",
     ],
     "demo": ["demo/fsm_equipment_relation_demo.xml"],
+    "assets": {
+        "web.assets_backend": [
+            "/fieldservice_equipment_relation/static/src/scss/fsm_equipment_relation.scss",
+        ],
+    },
     "installable": True,
     "development_status": "Beta",
 }
